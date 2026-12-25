@@ -35,6 +35,9 @@
   document.getElementById("story-count").textContent = String(notes.length || "--").padStart(2, "0");
   document.getElementById("visual-count").textContent = String((feed.wallpapers || []).length || "--").padStart(2, "0");
   document.getElementById("market-count").textContent = String((feed.finance?.markets || []).length || "--").padStart(2, "0");
+
+  window.__EPOCH_NEWS_FEED__ = { ...feed, resolvedNotes: notes };
+  window.dispatchEvent(new CustomEvent("epoch:feed-ready", { detail: window.__EPOCH_NEWS_FEED__ }));
 })();
 
 function renderLead(note) {

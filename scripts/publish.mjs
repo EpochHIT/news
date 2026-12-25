@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import yaml from "js-yaml";
@@ -176,6 +177,11 @@ function collectBirthdayEvents(today) {
             calendar: entry.calendar ?? meta.calendar ?? "solar",
             message: entry.message ?? meta.message ?? meta.wish ?? pageLede ?? excerpt,
             tags: Array.isArray(meta.tags) ? meta.tags : [],
+            aliases: Array.isArray(meta.aliases)
+              ? meta.aliases.map((item) => String(item || "").trim()).filter(Boolean)
+              : typeof meta.aliases === "string"
+                ? meta.aliases.split(/[,，、;；]+/).map((item) => item.trim()).filter(Boolean)
+                : [],
             links: Array.isArray(meta.links) ? meta.links : [],
             start,
             end,
@@ -740,6 +746,86 @@ async function writeDefaultFeed(today) {
   );
 }
 
+function normalizeRitualPhrase(value) {
+  return String(value || "")
+    .normalize("NFKC")
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ");
+}
+
+function sha256Hex(value) {
+  return createHash("sha256").update(value, "utf8").digest("hex");
+}
+
+function collectRitualHashes(todayEvents) {
+  if (!todayEvents.length) return [];
+
+  const phrases = new Set();
+  const addPhrase = (raw) => {
+    const spaced = normalizeRitualPhrase(raw);
+    if (!spaced) return;
+    phrases.add(spaced);
+    const compact = spaced.replace(/\s+/g, "");
+    if (compact) phrases.add(compact);
+  };
+
+  for (const base of [
+    "happy birthday",
+    "happybirthday",
+    "happy",
+    "birthday",
+    "hbd",
+    "hb",
+    "生日快乐",
+    "生日",
+    "生快"
+  ]) {
+    addPhrase(base);
+  }
+
+  for (const ev of todayEvents) {
+    const rawName = String(ev.name || "").trim();
+    const rawBranch = String(ev.branch || "").trim();
+    const slug = String(ev.slug || "").trim();
+
+    addPhrase(rawName);
+    if (rawBranch && rawBranch !== rawName) addPhrase(rawBranch);
+
+    if (/^[\u4e00-\u9fff]{3,4}$/.test(rawName)) {
+      addPhrase(rawName.slice(1));
+      if (rawName.length === 4) addPhrase(rawName.slice(2));
+    }
+
+    if (slug) {
+      const slugSpaced = slug.replace(/[-_]+/g, " ");
+      const slugCompact = slug.replace(/[-_]+/g, "");
+      addPhrase(slug);
+      addPhrase(slugSpaced);
+      addPhrase(slugCompact);
+      const slugParts = slug.split(/[-_]+/).filter(Boolean);
+      if (slugParts.length >= 2) {
+        const givenSlug = slugParts.slice(1).join("");
+        if (givenSlug.length >= 4) addPhrase(givenSlug);
+      }
+      addPhrase(`happy birthday ${slugSpaced}`);
+    }
+
+    if (rawName) {
+      addPhrase(`${rawName} 生日快乐`);
+      addPhrase(`祝${rawName}生日快乐`);
+      addPhrase(`happy birthday ${rawName}`);
+    }
+
+    const aliases = Array.isArray(ev.aliases) ? ev.aliases : [];
+    for (const alias of aliases) {
+      addPhrase(alias);
+    }
+  }
+
+  return [...new Set([...phrases].map(sha256Hex))].sort();
+}
+
 function writeBirthdayData(today, events) {
   const hubDir = join(output, "happybirthday");
   mkdirSync(hubDir, { recursive: true });
@@ -752,20 +838,23 @@ function writeBirthdayData(today, events) {
     const age = Number.isFinite(bornYear) && bornYear > 1900 && bornYear < todayYear ? todayYear - bornYear : 18;
     return { ...ev, age };
   });
+  const manifestEvents = enriched.map(({ aliases, ...rest }) => rest);
   writeFileSync(
     join(hubDir, "manifest.json"),
-    JSON.stringify({ date: today, events: enriched }, null, 2)
+    JSON.stringify({ date: today, events: manifestEvents }, null, 2)
   );
-  // Zero-PII trigger signal for the secret N-click homepage ritual (contains NO names, dates, or URLs).
+  // Zero-PII trigger signal for the secret passphrase-gated N-click homepage ritual (SHA-256 hashes only; NO plaintext names, dates, or URLs).
   const todayEvents = enriched.filter((ev) => ev.phase === "today");
   const requiredClicks = todayEvents.length ? Math.max(1, todayEvents[0].age || 18) : 0;
+  const hashes = collectRitualHashes(todayEvents);
   mkdirSync(join(output, "data"), { recursive: true });
   writeFileSync(
     join(output, "data", "pulse-trigger.json"),
     JSON.stringify({
       active: todayEvents.length > 0,
       steps: requiredClicks,
-      count: todayEvents.length
+      count: todayEvents.length,
+      hashes
     })
   );
 }

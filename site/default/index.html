@@ -6,9 +6,13 @@
     <meta name="theme-color" content="#0b1115">
     <title>News</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="spotlight-search.css">
     <link rel="stylesheet" href="birthday-ritual.css">
+    <script src="vendor/gsap.min.js" defer></script>
+    <script src="vendor/confetti.browser.min.js" defer></script>
     <script src="app.js" defer></script>
     <script src="birthday-ritual.js" defer></script>
+    <script src="spotlight-search.js" defer></script>
   </head>
   <body>
     <div class="aurora" aria-hidden="true"></div>
@@ -20,6 +24,52 @@
           <time id="today"></time>
         </nav>
       </header>
+
+      <section class="spotlight-wrap" id="spotlight-wrap" aria-label="站内与全网聚合搜索">
+        <form class="spotlight-form" id="spotlight-form" autocomplete="off" role="search">
+          <div class="border-beam-ring spotlight-beam" aria-hidden="true"></div>
+          <span class="spotlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="8.8" cy="8.8" r="5.6"></circle>
+              <path d="M13.1 13.1L17 17"></path>
+            </svg>
+          </span>
+          <input
+            id="spotlight-input"
+            class="spotlight-input"
+            type="search"
+            spellcheck="false"
+            autocomplete="off"
+            aria-autocomplete="list"
+            aria-controls="spotlight-dropdown"
+            aria-expanded="false"
+            placeholder="检索今日新闻、arXiv 论文、市场代码，或直达全网与开源资源…"
+          >
+          <button
+            id="spotlight-clear"
+            class="spotlight-clear"
+            type="button"
+            aria-label="清空搜索"
+            hidden
+          >×</button>
+          <kbd class="spotlight-kbd" id="spotlight-kbd" aria-hidden="true">⌘K</kbd>
+          <button
+            id="spotlight-submit"
+            class="spotlight-submit"
+            type="submit"
+            aria-label="执行搜索"
+            title="回车直达"
+          >
+            <span class="spotlight-submit-core">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 12.5V3.5"></path>
+                <path d="M4.2 7.2L8 3.4L11.8 7.2"></path>
+              </svg>
+            </span>
+          </button>
+        </form>
+        <div class="spotlight-dropdown" id="spotlight-dropdown" role="listbox" hidden></div>
+      </section>
 
       <section class="hero">
         <div class="hero-copy">

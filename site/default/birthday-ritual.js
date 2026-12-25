@@ -1,79 +1,134 @@
 /**
- * Secret Escalating N-Click Birthday Ritual for EpochHIT/news
+ * V3 Secret Passphrase-Gated Birthday Ritual for EpochHIT/news
  * - Zero visual presence & zero PII exposed on page load.
- * - Active ONLY on days when data/pulse-trigger.json reports { active: true, steps: N }.
- * - Each consecutive non-link click escalates through distinct visual/audio dimensions:
- *   halos -> stars -> aurora -> petals -> fireworks -> neon supercar -> birthday cake ->
- *   evolving Web Audio symphony & floating notes -> Japanese Manga halftone/speed-lines ->
- *   Marvel Spider-Verse RGB pop-art -> 3D extruded perspective -> swelling overdrive ->
- *   supernova expansion explosion -> iconic Red-Gold Reveal Card linking to the birthday page!
+ * - Default ritualArmed = false: casual visitors clicking blank space trigger NOTHING.
+ * - Unlocked ONLY when today's data/pulse-trigger.json is active AND the user submits
+ *   a matching SHA-256 passphrase in the Apple Spotlight bar.
+ * - Powered by self-hosted GSAP + canvas-confetti + procedural Web Audio + Canvas FX.
  */
-(async () => {
+(() => {
   "use strict";
 
-  let trigger = { active: false, steps: 0 };
-  try {
-    const res = await fetch("data/pulse-trigger.json", { cache: "no-store" });
-    if (res.ok) trigger = await res.json();
-  } catch {
-    return;
+  /* =========================================================================
+   * SHA-256 (Web Crypto primary + Pure-JS FIPS 180-4 fallback for HTTP/file)
+   * ========================================================================= */
+  const SHA256_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+
+  function utf8Bytes(str) {
+    if (typeof TextEncoder !== "undefined") {
+      return new TextEncoder().encode(str);
+    }
+    const encoded = unescape(encodeURIComponent(str));
+    const bytes = new Uint8Array(encoded.length);
+    for (let i = 0; i < encoded.length; i++) bytes[i] = encoded.charCodeAt(i);
+    return bytes;
   }
 
-  if (!trigger?.active || !trigger.steps) return;
+  function sha256Fallback(str) {
+    const bytes = utf8Bytes(str);
+    const bitLen = bytes.length * 8;
+    const paddedLen = (((bytes.length + 9 + 63) >> 6) << 6);
+    const buf = new Uint8Array(paddedLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const view = new DataView(buf.buffer);
+    view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+    view.setUint32(paddedLen - 4, bitLen >>> 0, false);
 
-  const REQUIRED = Math.max(5, Number(trigger.steps) || 21);
-  const IDLE_RESET_MS = 14000;
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const wArr = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
 
-  // Create transparent FX overlay layers ONLY when today has an active trigger
-  const canvas = document.createElement("canvas");
-  canvas.id = "ritual-fx-canvas";
-  canvas.setAttribute("aria-hidden", "true");
-  document.body.appendChild(canvas);
-
-  const dimOverlay = document.createElement("div");
-  dimOverlay.className = "ritual-dimension-overlay";
-  dimOverlay.setAttribute("aria-hidden", "true");
-  document.body.appendChild(dimOverlay);
-
-  const flashEl = document.createElement("div");
-  flashEl.className = "ritual-flash";
-  flashEl.setAttribute("aria-hidden", "true");
-  document.body.appendChild(flashEl);
-
-  const comboHud = document.createElement("div");
-  comboHud.className = "ritual-combo-hud";
-  comboHud.innerHTML = `
-    <span class="ritual-combo-count" id="rc-count">00 / ${REQUIRED}</span>
-    <span class="ritual-combo-bar"><i id="rc-bar"></i></span>
-    <span class="ritual-combo-tag" id="rc-tag">星火觉醒</span>
-  `;
-  document.body.appendChild(comboHud);
-
-  const ctx = canvas.getContext("2d");
-  let w = window.innerWidth;
-  let h = window.innerHeight;
-  let dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resize() {
-    w = window.innerWidth;
-    h = window.innerHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.floor(w * dpr);
-    canvas.height = Math.floor(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let off = 0; off < paddedLen; off += 64) {
+      for (let i = 0; i < 16; i++) wArr[i] = view.getUint32(off + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rotr(wArr[i - 15], 7) ^ rotr(wArr[i - 15], 18) ^ (wArr[i - 15] >>> 3);
+        const s1 = rotr(wArr[i - 2], 17) ^ rotr(wArr[i - 2], 19) ^ (wArr[i - 2] >>> 10);
+        wArr[i] = (wArr[i - 16] + s0 + wArr[i - 7] + s1) >>> 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + SHA256_K[i] + wArr[i]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+      h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7]
+      .map((n) => n.toString(16).padStart(8, "0"))
+      .join("");
   }
-  resize();
-  window.addEventListener("resize", resize);
+
+  async function sha256Hex(str) {
+    try {
+      if (window.crypto?.subtle?.digest) {
+        const digest = await window.crypto.subtle.digest("SHA-256", utf8Bytes(str));
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+    } catch {
+      // Fall through to pure-JS implementation in non-secure contexts
+    }
+    return sha256Fallback(str);
+  }
+
+  function normalizePhrase(value) {
+    return String(value || "")
+      .normalize("NFKC")
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, " ");
+  }
 
   /* =========================================================================
-   * Procedural Web Audio Symphony (Builds note-by-note & launches BGM loop!)
+   * Ritual State & Public Bridge (window.__EPOCH_RITUAL__)
+   * ========================================================================= */
+  let triggerActive = false;
+  let requiredClicks = 21;
+  let hashSet = new Set();
+  let ritualArmed = false;
+  let clicks = 0;
+  let unlocked = false;
+  let symphonyStarted = false;
+  let idleTimer = null;
+  let toastTimer = null;
+  let activeToastEl = null;
+  let stageInitialized = false;
+
+  const IDLE_RESET_MS = 16000;
+  const RING_RADIUS = 15.5;
+  const RING_CIRC = 2 * Math.PI * RING_RADIUS;
+
+  // Cleanup any transition curtain if user returns via browser back-forward cache
+  window.addEventListener("pageshow", () => {
+    document.querySelectorAll(".ritual-transition-curtain").forEach((el) => el.remove());
+  });
+
+  /* =========================================================================
+   * Procedural Web Audio Engine (Glass Unlock Chime + Ascending Scale + Melody)
    * ========================================================================= */
   const AudioSynth = (() => {
     let ac = null;
     let musicTimer = null;
     let musicStep = 0;
 
-    // Warm celebratory Birthday-inspired pentatonic & major-9 arpeggio sequence
     const MELODY = [
       392.0, 392.0, 440.0, 392.0, 523.25, 493.88,
       392.0, 392.0, 440.0, 392.0, 587.33, 523.25,
@@ -92,7 +147,7 @@
       return ac;
     }
 
-    function tone(freq, dur = 0.55, vol = 0.06, type = "sine", delay = 0) {
+    function tone(freq, dur = 0.55, vol = 0.055, type = "sine", delay = 0) {
       const a = ctxReady();
       if (!a) return;
       const now = a.currentTime + delay;
@@ -101,42 +156,48 @@
       osc.type = type;
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(vol, now + 0.018);
+      gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
       osc.connect(gain);
       gain.connect(a.destination);
       osc.start(now);
-      osc.stop(now + dur + 0.05);
+      osc.stop(now + dur + 0.06);
     }
 
-    function engineWhoosh() {
+    function unlockChime() {
+      // Soft E-major-9 crystalline chime welcoming the secret passphrase
+      [329.63, 415.3, 493.88, 659.25, 739.99].forEach((f, idx) => {
+        tone(f, 0.95, 0.036, "sine", idx * 0.055);
+      });
+    }
+
+    function ribbonWhoosh() {
       const a = ctxReady();
       if (!a) return;
       const now = a.currentTime;
       const osc = a.createOscillator();
       const gain = a.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(110, now);
-      osc.frequency.exponentialRampToValueAtTime(340, now + 0.25);
-      osc.frequency.exponentialRampToValueAtTime(85, now + 0.72);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.75);
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.22);
+      osc.frequency.exponentialRampToValueAtTime(330, now + 0.58);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + 0.09);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
       osc.connect(gain);
       gain.connect(a.destination);
       osc.start(now);
-      osc.stop(now + 0.78);
+      osc.stop(now + 0.64);
     }
 
-    function startSymphony(tempoMs = 340) {
+    function startSymphony(tempoMs = 360) {
       if (musicTimer) clearInterval(musicTimer);
       musicTimer = setInterval(() => {
         const freq = MELODY[musicStep % MELODY.length];
-        tone(freq, 0.55, 0.045, "triangle", 0);
-        tone(freq * 0.5, 0.65, 0.025, "sine", 0.02);
+        tone(freq, 0.56, 0.042, "triangle", 0);
+        tone(freq * 0.5, 0.66, 0.022, "sine", 0.02);
         musicStep += 1;
-        // Spawn a drifting glowing musical note on each beat!
-        spawnMusicNote(w * (0.12 + Math.random() * 0.76), h * (0.18 + Math.random() * 0.55));
+        spawnMusicNote(w * (0.14 + Math.random() * 0.72), h * (0.2 + Math.random() * 0.52));
       }, tempoMs);
     }
 
@@ -148,167 +209,287 @@
     }
 
     return {
+      unlockChime,
+      ribbonWhoosh,
+      startSymphony,
+      stopSymphony,
       stepNote(step, total) {
         const idx = Math.min(SCALE.length - 1, Math.floor((step / total) * SCALE.length));
         const f = SCALE[idx];
-        tone(f, 0.62, 0.06, "triangle", 0);
-        if (step >= 5) tone(f * 1.25, 0.55, 0.035, "sine", 0.04);
-        if (step >= 12) tone(f * 1.5, 0.6, 0.03, "sine", 0.08);
+        tone(f, 0.62, 0.055, "triangle", 0);
+        if (step >= 4) tone(f * 1.25, 0.54, 0.032, "sine", 0.035);
+        if (step >= 10) tone(f * 1.5, 0.58, 0.028, "sine", 0.07);
       },
-      engineWhoosh,
-      startSymphony,
-      stopSymphony,
       fanfare() {
         stopSymphony();
         [261.63, 329.63, 392.0, 523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          tone(f, 1.8, 0.065, i % 2 === 0 ? "triangle" : "sine", i * 0.055);
+          tone(f, 1.85, 0.06, i % 2 === 0 ? "triangle" : "sine", i * 0.055);
         });
-        // Continue gentle celebratory music box loop after fanfare
-        setTimeout(() => startSymphony(420), 1100);
+        setTimeout(() => {
+          if (unlocked) startSymphony(430);
+        }, 1150);
       }
     };
   })();
 
   /* =========================================================================
-   * Rich Visual Entities on Canvas (Fireworks, Halos, Stars, Flowers, Cake,
-   * Neon Supercar, Floating Musical Notes, 3D Wireframes, Ribbons)
+   * Lazy-Initialized Visual Layers (Created ONLY after Passphrase Unlock!)
+   * ========================================================================= */
+  let fxCanvas = null;
+  let fxCtx = null;
+  let confettiCanvas = null;
+  let fireConfetti = null;
+  let dimOverlay = null;
+  let flashEl = null;
+  let beadHud = null;
+  let ringProgressEl = null;
+  let ringCenterEl = null;
+  let beadCurEl = null;
+  let beadTotalEl = null;
+  let beadTagEl = null;
+
+  let w = window.innerWidth;
+  let h = window.innerHeight;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resizeCanvases() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (fxCanvas && fxCtx) {
+      fxCanvas.width = Math.floor(w * dpr);
+      fxCanvas.height = Math.floor(h * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+
+  function ensureStageLayers() {
+    if (stageInitialized) return;
+    stageInitialized = true;
+
+    fxCanvas = document.createElement("canvas");
+    fxCanvas.id = "ritual-fx-canvas";
+    fxCanvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(fxCanvas);
+    fxCtx = fxCanvas.getContext("2d");
+
+    confettiCanvas = document.createElement("canvas");
+    confettiCanvas.id = "ritual-confetti-canvas";
+    confettiCanvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(confettiCanvas);
+
+    if (typeof window.confetti?.create === "function") {
+      fireConfetti = window.confetti.create(confettiCanvas, {
+        resize: true,
+        useWorker: false
+      });
+    } else if (typeof window.confetti === "function") {
+      fireConfetti = window.confetti;
+    }
+
+    dimOverlay = document.createElement("div");
+    dimOverlay.className = "ritual-dimension-overlay";
+    dimOverlay.setAttribute("aria-hidden", "true");
+    document.body.appendChild(dimOverlay);
+
+    flashEl = document.createElement("div");
+    flashEl.className = "ritual-flash";
+    flashEl.setAttribute("aria-hidden", "true");
+    document.body.appendChild(flashEl);
+
+    beadHud = document.createElement("div");
+    beadHud.className = "ritual-bead-hud";
+    beadHud.setAttribute("aria-live", "polite");
+    beadHud.innerHTML = `
+      <div class="ritual-bead-ring" aria-hidden="true">
+        <svg viewBox="0 0 38 38">
+          <defs>
+            <linearGradient id="ritualRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="var(--ritual-ring-c1, #72f0c8)"></stop>
+              <stop offset="52%" stop-color="var(--ritual-ring-c2, #f5c56b)"></stop>
+              <stop offset="100%" stop-color="var(--ritual-ring-c3, #ff8c69)"></stop>
+            </linearGradient>
+          </defs>
+          <circle class="ritual-ring-track" cx="19" cy="19" r="${RING_RADIUS}"></circle>
+          <circle
+            class="ritual-ring-progress"
+            id="rb-ring-progress"
+            cx="19"
+            cy="19"
+            r="${RING_RADIUS}"
+            stroke-dasharray="${RING_CIRC.toFixed(2)}"
+            stroke-dashoffset="${RING_CIRC.toFixed(2)}"
+          ></circle>
+        </svg>
+        <span class="ritual-ring-center" id="rb-ring-center">✦</span>
+      </div>
+      <div class="ritual-bead-meta">
+        <span class="ritual-bead-nums">
+          <span class="ritual-bead-cur" id="rb-cur">00</span>
+          <span class="ritual-bead-slash" id="rb-total">/ ${requiredClicks}</span>
+        </span>
+        <span class="ritual-bead-tag" id="rb-tag">星尘微光</span>
+      </div>
+    `;
+    document.body.appendChild(beadHud);
+
+    ringProgressEl = document.getElementById("rb-ring-progress");
+    ringCenterEl = document.getElementById("rb-ring-center");
+    beadCurEl = document.getElementById("rb-cur");
+    beadTotalEl = document.getElementById("rb-total");
+    beadTagEl = document.getElementById("rb-tag");
+
+    resizeCanvases();
+    window.addEventListener("resize", resizeCanvases);
+  }
+
+  /* =========================================================================
+   * Watery Apple Liquid Glass 3-Second Toast
+   * ========================================================================= */
+  function showLiquidGlassToast() {
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
+    }
+    if (activeToastEl) {
+      activeToastEl.remove();
+      activeToastEl = null;
+    }
+
+    const toast = document.createElement("div");
+    toast.className = "ritual-toast";
+    toast.setAttribute("role", "status");
+    toast.setAttribute("aria-live", "polite");
+    toast.innerHTML = `
+      <p class="ritual-toast-title">✨ 收到了一份今日限定暗号</p>
+      <p class="ritual-toast-sub">试着连续轻点页面空白处，点满属于今年的次数，看看会发生什么</p>
+    `;
+    document.body.appendChild(toast);
+    activeToastEl = toast;
+
+    const G = window.gsap;
+    if (G) {
+      G.fromTo(
+        toast,
+        { opacity: 0, xPercent: -50, y: -18, scale: 0.94 },
+        { opacity: 1, xPercent: -50, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.4)" }
+      );
+    }
+
+    toastTimer = setTimeout(() => {
+      if (G) {
+        G.to(toast, {
+          opacity: 0,
+          xPercent: -50,
+          y: -10,
+          scale: 0.97,
+          duration: 0.52,
+          ease: "power2.inOut",
+          onComplete: () => {
+            toast.remove();
+            if (activeToastEl === toast) activeToastEl = null;
+          }
+        });
+      } else {
+        toast.style.transition = "opacity 480ms ease, transform 480ms ease";
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(-50%) translateY(-10px)";
+        setTimeout(() => {
+          toast.remove();
+          if (activeToastEl === toast) activeToastEl = null;
+        }, 500);
+      }
+      toastTimer = null;
+    }, 3000);
+  }
+
+  /* =========================================================================
+   * Refined Canvas Entities (Water Ripples, Neon Light Streams, Starlight Cake,
+   * Floating Musical Notes, Aurora Ribbons, 3D Wireframe Cubes)
    * ========================================================================= */
   const entities = {
     rings: [],
-    sparks: [],
-    stars: [],
-    flowers: [],
-    notes: [],
-    cars: [],
+    streams: [],
     cakes: [],
-    auroraWaves: [],
+    notes: [],
+    auroras: [],
     cubes3d: []
   };
-
   let rafActive = false;
 
   function ensureLoop() {
-    if (!rafActive) {
+    if (!rafActive && fxCtx) {
       rafActive = true;
       window.requestAnimationFrame(tick);
     }
   }
 
-  function spawnRing(x, y, maxR = 140, color = "#f5c56b", width = 2.6) {
-    entities.rings.push({ x, y, r: 8, maxR, alpha: 0.95, color, width });
+  function spawnWaterRipples(x, y, scale = 1) {
+    entities.rings.push(
+      { x, y, r: 6, maxR: 112 * scale, alpha: 0.92, color: "#7dd3fc", width: 2.2 },
+      { x, y, r: 2, maxR: 68 * scale, alpha: 0.85, color: "#f5c56b", width: 1.6 }
+    );
     ensureLoop();
   }
 
-  function spawnFirework(x, y, power = 1.0, palette = ["#fff1cf", "#f5c56b", "#7dd3fc", "#ff6b6b"]) {
-    const count = Math.floor(54 * power);
-    for (let i = 0; i < count; i++) {
-      const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
-      const spd = (2.2 + Math.random() * 5.8) * power;
-      entities.sparks.push({
-        x, y, px: x, py: y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 0.8,
-        life: 1,
-        decay: 0.012 + Math.random() * 0.013,
-        size: 1.4 + Math.random() * 2.4,
-        color: palette[Math.floor(Math.random() * palette.length)]
-      });
-    }
-    spawnRing(x, y, 120 * power, palette[1], 2.2);
+  function spawnNeonStream(yPos, dir = 1, colorA = "#7dd3fc", colorB = "#f5c56b") {
+    const startY = Math.max(96, Math.min(h - 96, yPos));
+    entities.streams.push({
+      x: dir > 0 ? -180 : w + 180,
+      y: startY,
+      baseY: startY,
+      vx: dir * (24 + Math.random() * 8),
+      dir,
+      phase: Math.random() * Math.PI * 2,
+      amp: 26 + Math.random() * 26,
+      colorA,
+      colorB,
+      trail: []
+    });
+    AudioSynth.ribbonWhoosh();
     ensureLoop();
   }
 
-  function spawnStars(x, y, count = 28) {
-    const colors = ["#fff4d2", "#f5c56b", "#7dd3fc", "#ffffff"];
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const spd = 1.6 + Math.random() * 5.2;
-      entities.stars.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 1.2,
-        rot: Math.random() * Math.PI,
-        vrot: (Math.random() - 0.5) * 0.18,
-        size: 5 + Math.random() * 9,
-        life: 1,
-        color: colors[i % colors.length]
-      });
-    }
-    ensureLoop();
-  }
-
-  function spawnFlowers(x, y, count = 24) {
-    const colors = ["#ff8fab", "#ffd166", "#ffb703", "#fbc4ab", "#f5c56b", "#ff5d8f"];
-    for (let i = 0; i < count; i++) {
-      const a = Math.random() * Math.PI * 2;
-      const spd = 1.5 + Math.random() * 4.4;
-      entities.flowers.push({
-        x, y,
-        vx: Math.cos(a) * spd,
-        vy: Math.sin(a) * spd - 2.2,
-        rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.14,
-        size: 7 + Math.random() * 9,
-        petals: i % 2 === 0 ? 5 : 6,
-        life: 1,
-        color: colors[i % colors.length]
-      });
-    }
+  function spawnStarlightCake(x, y) {
+    entities.cakes.push({
+      x: Math.max(76, Math.min(w - 76, x)),
+      y: Math.max(120, Math.min(h - 90, y)),
+      vy: -0.95,
+      scale: 0.22,
+      life: 1
+    });
     ensureLoop();
   }
 
   function spawnMusicNote(x, y) {
+    if (!fxCtx) return;
     const glyphs = ["♪", "♫", "♬", "♩"];
-    const colors = ["#fff1cf", "#f5c56b", "#7dd3fc", "#ff9f43"];
+    const colors = ["#fff3d4", "#f5c56b", "#7dd3fc", "#ffb4a2"];
     entities.notes.push({
-      x, y,
-      vx: (Math.random() - 0.5) * 1.4,
-      vy: -(1.2 + Math.random() * 1.5),
+      x,
+      y,
+      vx: (Math.random() - 0.5) * 1.1,
+      vy: -(1.15 + Math.random() * 1.4),
       sway: Math.random() * Math.PI * 2,
       glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-      size: 20 + Math.random() * 14,
+      size: 20 + Math.random() * 13,
       life: 1,
       color: colors[Math.floor(Math.random() * colors.length)]
     });
     ensureLoop();
   }
 
-  function spawnSupercar(yPos, dir = 1, color = "#f5c56b") {
-    entities.cars.push({
-      x: dir > 0 ? -220 : w + 220,
-      y: Math.max(120, Math.min(h - 120, yPos)),
-      vx: dir * (22 + Math.random() * 6),
-      dir,
-      color,
-      trail: []
-    });
-    AudioSynth.engineWhoosh();
+  function spawnAuroraRibbon(colorA = "rgba(125,211,252,0.42)", colorB = "rgba(245,197,107,0.42)") {
+    entities.auroras.push({ x: -w * 0.36, colorA, colorB, alpha: 0.85 });
     ensureLoop();
   }
 
-  function spawnBirthdayCake(x, y) {
-    entities.cakes.push({
-      x, y,
-      vy: -1.1,
-      scale: 0.25,
-      life: 1,
-      flicker: 0
-    });
-    spawnStars(x, y - 24, 18);
-    ensureLoop();
-  }
-
-  function spawnAuroraWave(colorA = "rgba(125,211,252,0.55)", colorB = "rgba(245,197,107,0.55)") {
-    entities.auroraWaves.push({ x: -w * 0.35, colorA, colorB, alpha: 0.9 });
-    ensureLoop();
-  }
-
-  function spawn3DCubes(count = 8) {
+  function spawn3DCubes(count = 10) {
     for (let i = 0; i < count; i++) {
       entities.cubes3d.push({
         x: w * (0.1 + Math.random() * 0.8),
-        y: h + 60 + Math.random() * 120,
-        vy: -(2.4 + Math.random() * 2.2),
+        y: h + 50 + Math.random() * 140,
+        vy: -(2.3 + Math.random() * 2.1),
         size: 18 + Math.random() * 22,
         rx: Math.random() * Math.PI,
         ry: Math.random() * Math.PI,
@@ -319,181 +500,73 @@
     ensureLoop();
   }
 
-  function showComicPop(text, x, y, style = "manga") {
-    document.querySelectorAll(".ritual-comic-pop").forEach((n) => n.remove());
-    const el = document.createElement("div");
-    el.className = `ritual-comic-pop is-${style}`;
-    el.textContent = text;
-    el.style.left = `${Math.max(90, Math.min(w - 90, x))}px`;
-    el.style.top = `${Math.max(80, Math.min(h - 80, y))}px`;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 980);
-  }
-
-  function drawStar(x, y, r, rot, color, alpha) {
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rot);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    for (let i = 0; i < 8; i++) {
-      const rad = i % 2 === 0 ? r : r * 0.34;
-      const a = (i / 8) * Math.PI * 2;
-      if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-      else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-    }
-    ctx.closePath();
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawFlower(f) {
-    ctx.save();
-    ctx.translate(f.x, f.y);
-    ctx.rotate(f.rot);
-    ctx.globalAlpha = f.life;
-    ctx.fillStyle = f.color;
-    for (let i = 0; i < f.petals; i++) {
-      const a = (i / f.petals) * Math.PI * 2;
-      ctx.save();
-      ctx.rotate(a);
-      ctx.beginPath();
-      ctx.ellipse(f.size * 0.55, 0, f.size * 0.55, f.size * 0.28, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.fillStyle = "#fff7df";
-    ctx.beginPath();
-    ctx.arc(0, 0, f.size * 0.26, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawSupercar(car) {
-    // Laser tail-light speed streaks
-    ctx.save();
-    const grad = ctx.createLinearGradient(car.x - car.dir * 260, car.y, car.x, car.y);
-    grad.addColorStop(0, "transparent");
-    grad.addColorStop(0.55, "rgba(255, 56, 92, 0.55)");
-    grad.addColorStop(1, car.color);
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.moveTo(car.x - car.dir * 260, car.y - 4);
-    ctx.lineTo(car.x - car.dir * 38, car.y - 4);
-    ctx.moveTo(car.x - car.dir * 210, car.y + 8);
-    ctx.lineTo(car.x - car.dir * 34, car.y + 8);
-    ctx.stroke();
-
-    // Sleek cyber-supercar silhouette
-    ctx.translate(car.x, car.y);
-    ctx.scale(car.dir, 1);
-    ctx.fillStyle = "#0e1320";
-    ctx.strokeStyle = car.color;
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(-66, 12);
-    ctx.lineTo(-56, -4);
-    ctx.lineTo(-22, -22);
-    ctx.lineTo(18, -22);
-    ctx.lineTo(44, -6);
-    ctx.lineTo(72, 2);
-    ctx.lineTo(72, 14);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-
-    // Cabin glass glow
-    ctx.fillStyle = "rgba(125, 211, 252, 0.62)";
-    ctx.beginPath();
-    ctx.moveTo(-18, -18);
-    ctx.lineTo(14, -18);
-    ctx.lineTo(34, -7);
-    ctx.lineTo(-28, -7);
-    ctx.closePath();
-    ctx.fill();
-
-    // Headlight beam
-    const headGrad = ctx.createLinearGradient(70, 4, 210, 4);
-    headGrad.addColorStop(0, "rgba(255, 245, 210, 0.78)");
-    headGrad.addColorStop(1, "transparent");
-    ctx.fillStyle = headGrad;
-    ctx.beginPath();
-    ctx.moveTo(70, 0);
-    ctx.lineTo(210, -18);
-    ctx.lineTo(210, 22);
-    ctx.lineTo(70, 10);
-    ctx.closePath();
-    ctx.fill();
-
-    // Glowing wheels
-    for (const wx of [-36, 36]) {
-      ctx.fillStyle = "#07090f";
-      ctx.strokeStyle = "#fff1cf";
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.arc(wx, 14, 11, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  function drawCake(cake, t) {
+  function drawStarlightCake(cake, t) {
+    const ctx = fxCtx;
     ctx.save();
     ctx.translate(cake.x, cake.y);
     ctx.scale(cake.scale, cake.scale);
     ctx.globalAlpha = cake.life;
 
-    // Halo behind cake
-    const glow = ctx.createRadialGradient(0, -10, 8, 0, -10, 74);
-    glow.addColorStop(0, "rgba(245, 197, 107, 0.42)");
+    // Soft starlight radial aura
+    const glow = ctx.createRadialGradient(0, -10, 6, 0, -10, 82);
+    glow.addColorStop(0, "rgba(255, 232, 175, 0.5)");
+    glow.addColorStop(0.55, "rgba(125, 211, 252, 0.14)");
     glow.addColorStop(1, "transparent");
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(0, -10, 74, 0, Math.PI * 2);
+    ctx.arc(0, -10, 82, 0, Math.PI * 2);
     ctx.fill();
 
-    // Bottom tier
-    ctx.fillStyle = "#fff4df";
+    // Base frosted crystal dish
+    ctx.strokeStyle = "rgba(255, 241, 207, 0.85)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.ellipse(0, 36, 48, 8, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Bottom cake layer
+    const botGrad = ctx.createLinearGradient(-40, 6, 40, 34);
+    botGrad.addColorStop(0, "rgba(255, 248, 232, 0.94)");
+    botGrad.addColorStop(1, "rgba(245, 214, 152, 0.92)");
+    ctx.fillStyle = botGrad;
     ctx.strokeStyle = "#f5c56b";
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 1.8;
     ctx.beginPath();
-    ctx.roundRect(-42, 6, 84, 30, 8);
+    ctx.roundRect(-40, 6, 80, 28, 9);
     ctx.fill();
     ctx.stroke();
 
-    // Top tier
-    ctx.fillStyle = "#ffe2b0";
+    // Top cake layer
+    ctx.fillStyle = "rgba(255, 234, 194, 0.95)";
     ctx.beginPath();
-    ctx.roundRect(-28, -18, 56, 24, 7);
+    ctx.roundRect(-26, -18, 52, 24, 8);
     ctx.fill();
     ctx.stroke();
 
-    // 3 glowing candles
-    for (const cx of [-14, 0, 14]) {
-      ctx.fillStyle = "#7dd3fc";
-      ctx.fillRect(cx - 2.5, -34, 5, 16);
-      const fl = 4 + Math.sin(t * 16 + cx) * 1.4;
+    // Three delicate candles with dancing star flames
+    for (const cx of [-13, 0, 13]) {
+      ctx.fillStyle = "#93c5fd";
+      ctx.fillRect(cx - 2, -33, 4, 15);
+      const flick = 4.2 + Math.sin(t * 15 + cx) * 1.3;
       ctx.fillStyle = "#ff9f43";
       ctx.beginPath();
-      ctx.ellipse(cx, -39, 4, fl + 2, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, -39, 3.6, flick + 2, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = "#ffffff";
       ctx.beginPath();
-      ctx.arc(cx, -38, 2, 0, Math.PI * 2);
+      ctx.arc(cx, -38, 1.8, 0, Math.PI * 2);
       ctx.fill();
     }
     ctx.restore();
   }
 
   function drawCube(c) {
+    const ctx = fxCtx;
     ctx.save();
     ctx.translate(c.x, c.y);
-    ctx.globalAlpha = c.life * 0.72;
+    ctx.globalAlpha = c.life * 0.78;
     ctx.strokeStyle = c.color;
-    ctx.lineWidth = 1.6;
+    ctx.lineWidth = 1.65;
     const s = c.size;
     const verts = [
       [-s, -s, -s], [s, -s, -s], [s, s, -s], [-s, s, -s],
@@ -507,9 +580,9 @@
       return [x1 * sc, y2 * sc];
     });
     const edges = [
-      [0,1],[1,2],[2,3],[3,0],
-      [4,5],[5,6],[6,7],[7,4],
-      [0,4],[1,5],[2,6],[3,7]
+      [0, 1], [1, 2], [2, 3], [3, 0],
+      [4, 5], [5, 6], [6, 7], [7, 4],
+      [0, 4], [1, 5], [2, 6], [3, 7]
     ];
     ctx.beginPath();
     for (const [a, b] of edges) {
@@ -522,21 +595,22 @@
 
   function tick(nowMs) {
     const t = nowMs * 0.001;
+    const ctx = fxCtx;
     ctx.clearRect(0, 0, w, h);
 
     // Aurora sweeps
-    for (let i = entities.auroraWaves.length - 1; i >= 0; i--) {
-      const aw = entities.auroraWaves[i];
-      aw.x += w * 0.035;
-      aw.alpha *= 0.965;
+    for (let i = entities.auroras.length - 1; i >= 0; i--) {
+      const aw = entities.auroras[i];
+      aw.x += w * 0.034;
+      aw.alpha *= 0.964;
       if (aw.alpha < 0.02 || aw.x > w * 1.4) {
-        entities.auroraWaves.splice(i, 1);
+        entities.auroras.splice(i, 1);
         continue;
       }
-      const g = ctx.createLinearGradient(aw.x, 0, aw.x + w * 0.35, h);
+      const g = ctx.createLinearGradient(aw.x, 0, aw.x + w * 0.36, h);
       g.addColorStop(0, "transparent");
-      g.addColorStop(0.5, aw.colorA);
-      g.addColorStop(0.75, aw.colorB);
+      g.addColorStop(0.48, aw.colorA);
+      g.addColorStop(0.72, aw.colorB);
       g.addColorStop(1, "transparent");
       ctx.save();
       ctx.globalAlpha = aw.alpha;
@@ -545,12 +619,15 @@
       ctx.restore();
     }
 
-    // Shockwave rings
+    // Water-ripple shockwave rings
     for (let i = entities.rings.length - 1; i >= 0; i--) {
       const r = entities.rings[i];
-      r.r += (r.maxR - r.r) * 0.14;
+      r.r += (r.maxR - r.r) * 0.13;
       r.alpha *= 0.9;
-      if (r.alpha < 0.02) { entities.rings.splice(i, 1); continue; }
+      if (r.alpha < 0.02) {
+        entities.rings.splice(i, 1);
+        continue;
+      }
       ctx.save();
       ctx.strokeStyle = r.color;
       ctx.globalAlpha = r.alpha;
@@ -561,110 +638,90 @@
       ctx.restore();
     }
 
-    // Firework sparks
+    // Luminous neon light-stream trajectories
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    for (let i = entities.sparks.length - 1; i >= 0; i--) {
-      const sp = entities.sparks[i];
-      sp.px = sp.x;
-      sp.py = sp.y;
-      sp.vx *= 0.96;
-      sp.vy = sp.vy * 0.96 + 0.08;
-      sp.x += sp.vx;
-      sp.y += sp.vy;
-      sp.life -= sp.decay;
-      if (sp.life <= 0) { entities.sparks.splice(i, 1); continue; }
-      ctx.strokeStyle = sp.color;
-      ctx.globalAlpha = sp.life;
-      ctx.lineWidth = sp.size * sp.life;
-      ctx.beginPath();
-      ctx.moveTo(sp.px, sp.py);
-      ctx.lineTo(sp.x, sp.y);
-      ctx.stroke();
+    for (let i = entities.streams.length - 1; i >= 0; i--) {
+      const st = entities.streams[i];
+      st.x += st.vx;
+      st.y = st.baseY + Math.sin(st.x * 0.012 + st.phase) * st.amp;
+      st.trail.push({ x: st.x, y: st.y });
+      if (st.trail.length > 26) st.trail.shift();
+
+      if (st.trail.length >= 2) {
+        const tail = st.trail[0];
+        const head = st.trail[st.trail.length - 1];
+        const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
+        grad.addColorStop(0, "transparent");
+        grad.addColorStop(0.55, st.colorA);
+        grad.addColorStop(1, st.colorB);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(tail.x, tail.y);
+        for (let j = 1; j < st.trail.length; j++) {
+          ctx.lineTo(st.trail[j].x, st.trail[j].y);
+        }
+        ctx.stroke();
+
+        // Starlight head comet
+        ctx.fillStyle = "#ffffff";
+        ctx.shadowColor = st.colorB;
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      if ((st.dir > 0 && st.x > w + 260) || (st.dir < 0 && st.x < -260)) {
+        entities.streams.splice(i, 1);
+      }
     }
     ctx.restore();
-
-    // Diamond stars
-    for (let i = entities.stars.length - 1; i >= 0; i--) {
-      const s = entities.stars[i];
-      s.vx *= 0.965;
-      s.vy = s.vy * 0.965 + 0.05;
-      s.x += s.vx;
-      s.y += s.vy;
-      s.rot += s.vrot;
-      s.life -= 0.014;
-      if (s.life <= 0) { entities.stars.splice(i, 1); continue; }
-      drawStar(s.x, s.y, s.size, s.rot, s.color, s.life);
-    }
-
-    // Blossoming flowers
-    for (let i = entities.flowers.length - 1; i >= 0; i--) {
-      const f = entities.flowers[i];
-      f.vx *= 0.975;
-      f.vy = f.vy * 0.975 + 0.045;
-      f.x += f.vx + Math.sin(t * 2 + i) * 0.4;
-      f.y += f.vy;
-      f.rot += f.vrot;
-      f.life -= 0.01;
-      if (f.life <= 0) { entities.flowers.splice(i, 1); continue; }
-      drawFlower(f);
-    }
 
     // 3D wireframe cubes
     for (let i = entities.cubes3d.length - 1; i >= 0; i--) {
       const c = entities.cubes3d[i];
       c.y += c.vy;
-      c.rx += 0.035;
-      c.ry += 0.045;
+      c.rx += 0.036;
+      c.ry += 0.044;
       c.life -= 0.008;
-      if (c.life <= 0 || c.y < -80) { entities.cubes3d.splice(i, 1); continue; }
+      if (c.life <= 0 || c.y < -80) {
+        entities.cubes3d.splice(i, 1);
+        continue;
+      }
       drawCube(c);
     }
 
-    // Neon supercars
-    for (let i = entities.cars.length - 1; i >= 0; i--) {
-      const car = entities.cars[i];
-      car.x += car.vx;
-      if (Math.random() < 0.7) {
-        entities.sparks.push({
-          x: car.x - car.dir * 52,
-          y: car.y + 14,
-          px: car.x - car.dir * 42,
-          py: car.y + 14,
-          vx: -car.dir * (2 + Math.random() * 4),
-          vy: -Math.random() * 2.5,
-          life: 0.85,
-          decay: 0.04,
-          size: 2.2,
-          color: "#ff9f43"
-        });
-      }
-      drawSupercar(car);
-      if ((car.dir > 0 && car.x > w + 320) || (car.dir < 0 && car.x < -320)) {
-        entities.cars.splice(i, 1);
-      }
-    }
-
-    // Holographic birthday cakes
+    // Starlight birthday cakes
     for (let i = entities.cakes.length - 1; i >= 0; i--) {
       const ck = entities.cakes[i];
       ck.y += ck.vy;
-      ck.scale += (1.05 - ck.scale) * 0.12;
-      ck.life -= 0.009;
-      if (ck.life <= 0) { entities.cakes.splice(i, 1); continue; }
-      drawCake(ck, t);
+      ck.scale += (1.04 - ck.scale) * 0.12;
+      ck.life -= 0.0085;
+      if (ck.life <= 0) {
+        entities.cakes.splice(i, 1);
+        continue;
+      }
+      drawStarlightCake(ck, t);
     }
 
-    // Floating musical notes
+    // Floating glowing musical notes
     for (let i = entities.notes.length - 1; i >= 0; i--) {
       const n = entities.notes[i];
-      n.x += n.vx + Math.sin(t * 3 + n.sway) * 0.7;
+      n.x += n.vx + Math.sin(t * 3 + n.sway) * 0.65;
       n.y += n.vy;
-      n.life -= 0.009;
-      if (n.life <= 0) { entities.notes.splice(i, 1); continue; }
+      n.life -= 0.0085;
+      if (n.life <= 0) {
+        entities.notes.splice(i, 1);
+        continue;
+      }
       ctx.save();
       ctx.globalAlpha = n.life;
-      ctx.font = `700 ${n.size}px "PingFang SC",sans-serif`;
+      ctx.font = `700 ${n.size}px "PingFang SC", sans-serif`;
       ctx.fillStyle = n.color;
       ctx.shadowColor = n.color;
       ctx.shadowBlur = 12;
@@ -674,13 +731,10 @@
 
     const alive =
       entities.rings.length +
-      entities.sparks.length +
-      entities.stars.length +
-      entities.flowers.length +
-      entities.notes.length +
-      entities.cars.length +
+      entities.streams.length +
       entities.cakes.length +
-      entities.auroraWaves.length +
+      entities.notes.length +
+      entities.auroras.length +
       entities.cubes3d.length;
 
     if (alive > 0) {
@@ -691,48 +745,208 @@
   }
 
   /* =========================================================================
-   * Escalating Click Choreographer (Clicks 1 -> REQUIRED)
+   * Confetti & GSAP Motion Helpers
    * ========================================================================= */
-  let clicks = 0;
-  let unlocked = false;
-  let idleTimer = null;
+  function burst(opts) {
+    if (!fireConfetti) return;
+    try {
+      fireConfetti(opts);
+    } catch {
+      // Never block interaction if confetti fails
+    }
+  }
 
-  const countEl = document.getElementById("rc-count");
-  const barEl = document.getElementById("rc-bar");
-  const tagEl = document.getElementById("rc-tag");
+  function dualSideCannons(particleCount = 34, colors = ["#fff3d4", "#f5c56b", "#ff9eb5", "#7dd3fc", "#ffd166"]) {
+    burst({
+      particleCount,
+      angle: 60,
+      spread: 58,
+      startVelocity: 46,
+      gravity: 0.88,
+      ticks: 220,
+      origin: { x: 0.03, y: 0.72 },
+      colors
+    });
+    burst({
+      particleCount,
+      angle: 120,
+      spread: 58,
+      startVelocity: 46,
+      gravity: 0.88,
+      ticks: 220,
+      origin: { x: 0.97, y: 0.72 },
+      colors
+    });
+  }
 
+  function getShell() {
+    return document.querySelector(".shell");
+  }
+
+  function shellOriginY() {
+    return `50% ${Math.round(window.scrollY + window.innerHeight * 0.45)}px`;
+  }
+
+  function gsapBreathShell() {
+    const shell = getShell();
+    const G = window.gsap;
+    if (!shell || !G) return;
+    G.killTweensOf(shell, "scale");
+    G.fromTo(
+      shell,
+      { scale: 1, transformOrigin: shellOriginY() },
+      { scale: 1.012, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" }
+    );
+  }
+
+  function gsapShakeShell(intensity = 5) {
+    const shell = getShell();
+    const G = window.gsap;
+    if (!shell || !G) return;
+    G.fromTo(
+      shell,
+      { x: -intensity, y: intensity * 0.5 },
+      {
+        x: 0,
+        y: 0,
+        duration: 0.28,
+        ease: "elastic.out(1.6, 0.25)",
+        overwrite: "auto"
+      }
+    );
+  }
+
+  function gsapEnter3DShell() {
+    const shell = getShell();
+    const G = window.gsap;
+    if (!shell || !G) return;
+    G.to(shell, {
+      transformPerspective: 1200,
+      transformOrigin: shellOriginY(),
+      rotateX: 6,
+      rotateY: -5,
+      scale: 0.95,
+      duration: 0.44,
+      ease: "power3.out",
+      overwrite: "auto"
+    });
+  }
+
+  function gsapSwellShell(scale, tiltDeg) {
+    const shell = getShell();
+    const G = window.gsap;
+    if (!shell || !G) return;
+    G.to(shell, {
+      transformPerspective: 1200,
+      transformOrigin: shellOriginY(),
+      rotateX: 0,
+      rotateY: 0,
+      rotation: tiltDeg,
+      scale,
+      duration: 0.22,
+      ease: "back.out(1.7)",
+      overwrite: "auto"
+    });
+  }
+
+  function resetShellTransform() {
+    const shell = getShell();
+    const G = window.gsap;
+    if (!shell) return;
+    if (G) {
+      G.killTweensOf(shell);
+      G.set(shell, { clearProps: "transform" });
+    } else {
+      shell.style.transform = "";
+    }
+  }
+
+  function showComicPop(text, x, y, style = "manga") {
+    document.querySelectorAll(".ritual-comic-pop").forEach((n) => n.remove());
+    const el = document.createElement("div");
+    el.className = `ritual-comic-pop is-${style}`;
+    el.textContent = text;
+    el.style.left = `${Math.max(96, Math.min(w - 96, x))}px`;
+    el.style.top = `${Math.max(84, Math.min(h - 84, y))}px`;
+    document.body.appendChild(el);
+
+    const G = window.gsap;
+    if (G) {
+      const tl = G.timeline({ onComplete: () => el.remove() });
+      tl.fromTo(
+        el,
+        { opacity: 0, scale: 0.28, rotation: -16, y: 12 },
+        { opacity: 1, scale: 1.12, rotation: -6, y: -10, duration: 0.28, ease: "back.out(2.2)" }
+      )
+        .to(el, { scale: 1, rotation: -4, y: -22, duration: 0.42, ease: "power1.out" })
+        .to(el, { opacity: 0, scale: 1.16, y: -44, duration: 0.24, ease: "power2.in" });
+    } else {
+      setTimeout(() => el.remove(), 920);
+    }
+  }
+
+  /* =========================================================================
+   * HUD Bead & Stage Cleanup
+   * ========================================================================= */
   function clearDimensionClasses() {
     document.body.classList.remove(
       "ritual-mode-manga",
       "ritual-mode-marvel",
       "ritual-mode-3d",
-      "ritual-mode-swell",
-      "ritual-shake"
+      "ritual-mode-swell"
     );
-    document.body.style.removeProperty("--ritual-scale");
-    document.body.style.removeProperty("--ritual-tilt");
-  }
-
-  function pulseShake() {
-    document.body.classList.remove("ritual-shake");
-    void document.body.offsetWidth;
-    document.body.classList.add("ritual-shake");
   }
 
   function resetCombo() {
     if (unlocked) return;
     clicks = 0;
-    comboHud.classList.remove("is-visible");
+    symphonyStarted = false;
+    if (beadHud) beadHud.classList.remove("is-visible");
+    if (ringProgressEl) ringProgressEl.setAttribute("stroke-dashoffset", RING_CIRC.toFixed(2));
     document.body.classList.remove("ritual-active");
     clearDimensionClasses();
+    resetShellTransform();
     AudioSynth.stopSymphony();
   }
 
-  function updateHud(stageLabel) {
-    if (clicks >= 2) comboHud.classList.add("is-visible");
-    if (countEl) countEl.textContent = `${String(clicks).padStart(2, "0")} / ${REQUIRED}`;
-    if (barEl) barEl.style.width = `${Math.min(100, (clicks / REQUIRED) * 100)}%`;
-    if (tagEl) tagEl.textContent = stageLabel;
+  function updateBeadHud(stageLabel) {
+    if (!beadHud) return;
+    if (ritualArmed && clicks >= 1) {
+      beadHud.classList.add("is-visible");
+    }
+    const progress = Math.min(1, clicks / requiredClicks);
+    const offset = RING_CIRC * (1 - progress);
+    if (ringProgressEl) {
+      const G = window.gsap;
+      if (G) {
+        G.to(ringProgressEl, {
+          attr: { "stroke-dashoffset": offset.toFixed(2) },
+          duration: 0.32,
+          ease: "power2.out"
+        });
+      } else {
+        ringProgressEl.setAttribute("stroke-dashoffset", offset.toFixed(2));
+      }
+    }
+    if (ringCenterEl && window.gsap) {
+      window.gsap.fromTo(
+        ringCenterEl,
+        { scale: 1.45, rotation: -25 },
+        { scale: 1, rotation: 0, duration: 0.34, ease: "back.out(2.2)" }
+      );
+    }
+    if (beadCurEl) {
+      beadCurEl.textContent = String(clicks).padStart(2, "0");
+      if (window.gsap) {
+        window.gsap.fromTo(
+          beadCurEl,
+          { scale: 1.26 },
+          { scale: 1, duration: 0.24, ease: "back.out(2.2)" }
+        );
+      }
+    }
+    if (beadTotalEl) beadTotalEl.textContent = `/ ${requiredClicks}`;
+    if (beadTagEl) beadTagEl.textContent = stageLabel;
   }
 
   function escapeHtml(str) {
@@ -743,53 +957,125 @@
       .replace(/"/g, "&quot;");
   }
 
+  function appendRitualParams(rawUrl) {
+    const clean = String(rawUrl || "happybirthday/");
+    const [baseAndQuery, hashPart] = clean.split("#");
+    const sep = baseAndQuery.includes("?") ? "&" : "?";
+    return `${baseAndQuery}${sep}from=ritual&music=1${hashPart ? `#${hashPart}` : ""}`;
+  }
+
+  /* =========================================================================
+   * Supernova Grand Finale & Luxury Reveal Card + 420ms Silk Cross-Page Curtain
+   * ========================================================================= */
   async function triggerGrandReveal() {
     unlocked = true;
     clearTimeout(idleTimer);
-    comboHud.classList.remove("is-visible");
+    if (beadHud) beadHud.classList.remove("is-visible");
 
-    // 1. Elastic Swell -> Supernova Explosion Flash
     document.body.classList.add("ritual-mode-swell");
-    document.body.style.setProperty("--ritual-scale", "1.1");
-    pulseShake();
+    gsapSwellShell(1.08, 0);
+    gsapShakeShell(7);
     AudioSynth.fanfare();
 
-    setTimeout(() => {
-      flashEl.classList.add("is-boom");
-      // 14 synchronized fireworks + flowers + stars + notes!
-      for (let i = 0; i < 12; i++) {
-        setTimeout(() => {
-          spawnFirework(
-            w * (0.12 + Math.random() * 0.76),
-            h * (0.14 + Math.random() * 0.52),
-            1.15 + Math.random() * 0.35
-          );
-          if (i % 2 === 0) spawnFlowers(w * Math.random(), h * 0.35, 16);
-          spawnMusicNote(w * (0.15 + Math.random() * 0.7), h * 0.5);
-        }, i * 130);
-      }
-      spawnSupercar(h * 0.78, 1, "#f5c56b");
-      spawnSupercar(h * 0.24, -1, "#7dd3fc");
-    }, 120);
+    const G = window.gsap;
+    if (flashEl && G) {
+      G.timeline()
+        .to(flashEl, { opacity: 1, scale: 2.4, duration: 0.34, ease: "power2.out" })
+        .to(flashEl, { opacity: 0, duration: 0.55, ease: "power2.inOut" });
+    }
+
+    // Multi-wave full-screen canvas-confetti grand celebration
+    const celebrationColors = ["#fff4d4", "#f5c56b", "#ff7b72", "#7dd3fc", "#ffd166", "#ffffff"];
+    burst({
+      particleCount: 110,
+      spread: 110,
+      startVelocity: 50,
+      scalar: 1.15,
+      origin: { x: 0.5, y: 0.52 },
+      colors: celebrationColors
+    });
+    for (let wave = 0; wave < 6; wave++) {
+      setTimeout(() => {
+        dualSideCannons(42, celebrationColors);
+        if (wave % 2 === 0) {
+          burst({
+            particleCount: 55,
+            spread: 85,
+            startVelocity: 38,
+            shapes: ["star", "circle"],
+            origin: { x: 0.2 + Math.random() * 0.6, y: 0.22 + Math.random() * 0.26 },
+            colors: celebrationColors
+          });
+        }
+        spawnMusicNote(w * (0.18 + Math.random() * 0.64), h * 0.52);
+      }, 180 + wave * 240);
+    }
+    spawnNeonStream(h * 0.26, 1, "#7dd3fc", "#f5c56b");
+    spawnNeonStream(h * 0.74, -1, "#ff9eb5", "#fff1cf");
 
     setTimeout(() => {
       document.body.classList.remove("ritual-active");
       clearDimensionClasses();
-      flashEl.classList.remove("is-boom");
+      resetShellTransform();
       openBirthdayRevealCard();
     }, 520);
+  }
+
+  function navigateWithSilkCurtain(targetUrl) {
+    try {
+      sessionStorage.setItem("hb_music_armed", "1");
+    } catch {
+      // Ignore storage restrictions
+    }
+    AudioSynth.stopSymphony();
+
+    const curtain = document.createElement("div");
+    curtain.className = "ritual-transition-curtain";
+    curtain.setAttribute("aria-hidden", "true");
+    document.body.appendChild(curtain);
+
+    const G = window.gsap;
+    if (G) {
+      G.fromTo(
+        curtain,
+        { opacity: 0, scale: 1.04 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.42,
+          ease: "power2.inOut",
+          onComplete: () => {
+            window.location.href = targetUrl;
+          }
+        }
+      );
+    } else {
+      curtain.style.transition = "opacity 420ms ease";
+      requestAnimationFrame(() => {
+        curtain.style.opacity = "1";
+      });
+      setTimeout(() => {
+        window.location.href = targetUrl;
+      }, 420);
+    }
   }
 
   async function openBirthdayRevealCard() {
     let events = [];
     try {
       const res = await fetch("happybirthday/manifest.json", { cache: "no-store" });
-      const data = await res.json();
-      events = (data.events || []).filter((e) => e.phase === "today");
-      if (!events.length) events = data.events || [];
+      if (res.ok) {
+        const data = await res.json();
+        events = (data.events || []).filter((e) => e.phase === "today");
+        if (!events.length) events = data.events || [];
+      }
     } catch {
       events = [];
     }
+
+    const scrim = document.createElement("div");
+    scrim.className = "ritual-reveal-scrim";
+    scrim.setAttribute("aria-hidden", "true");
 
     const backdrop = document.createElement("div");
     backdrop.className = "ritual-reveal-backdrop";
@@ -803,153 +1089,325 @@
       const tags = Array.isArray(ev.tags) && ev.tags.length
         ? ev.tags
         : ["岁启新章", "世界辽阔", "万事胜意"];
+      const destUrl = appendRitualParams(ev.url || `happybirthday/${ev.slug}/`);
       return `
-      <a class="ritual-reveal-card" href="${escapeHtml(ev.url)}">
-        <span class="rc-label">${escapeHtml(ev.label || "生日")} · 今天 · ${ev.age ? `${ev.age} 岁` : ""}</span>
-        <strong class="rc-heading">祝 ${escapeHtml(ev.name)} 生日快乐</strong>
-        <div class="rc-tags">
-          ${tags.map((t) => `<b>${escapeHtml(t)}</b>`).join("")}
-        </div>
-        <p>${escapeHtml(ev.message || `今天这页的 ${REQUIRED} 重惊喜，只为你一个人亮起。`)}</p>
-        <span class="ritual-reveal-cta">打开专属互动生日页 ↗</span>
-      </a>
-    `;
+        <a class="ritual-reveal-card" href="${escapeHtml(destUrl)}">
+          <span class="rc-label">${escapeHtml(ev.label || "生日")} · 今天${ev.age ? ` · ${ev.age} 岁` : ""}</span>
+          <strong class="rc-heading">祝 ${escapeHtml(ev.name)} 生日快乐</strong>
+          <div class="rc-tags">
+            ${tags.map((t) => `<b>${escapeHtml(t)}</b>`).join("")}
+          </div>
+          <p>${escapeHtml(ev.message || `今天这页的 ${requiredClicks} 重惊喜，只为你一个人亮起。`)}</p>
+          <span class="ritual-reveal-cta">打开专属互动生日页 ↗</span>
+        </a>
+      `;
     }).join("");
 
     backdrop.innerHTML = `
       <div class="ritual-reveal-panel" role="dialog" aria-modal="true">
         <button class="ritual-reveal-close" type="button" aria-label="Close">×</button>
-        <p class="ritual-reveal-eyebrow">UNLOCKED · ${REQUIRED} / ${REQUIRED} COMBO COMPLETE</p>
+        <p class="ritual-reveal-eyebrow">UNLOCKED · ${requiredClicks} / ${requiredClicks} COMBO COMPLETE</p>
         <h2 class="ritual-reveal-title">${escapeHtml(heading)}</h2>
-        <div class="ritual-reveal-list">${cardsHtml}</div>
+        <div class="ritual-reveal-list">${cardsHtml || '<a class="ritual-reveal-card" href="happybirthday/?from=ritual&music=1"><strong class="rc-heading">进入今日生日祝福</strong><span class="ritual-reveal-cta">打开专属互动生日页 ↗</span></a>'}</div>
       </div>
     `;
 
     const close = () => {
+      scrim.remove();
       backdrop.remove();
       AudioSynth.stopSymphony();
       unlocked = false;
       clicks = 0;
+      symphonyStarted = false;
+      ritualArmed = false;
+      if (ringProgressEl) ringProgressEl.setAttribute("stroke-dashoffset", RING_CIRC.toFixed(2));
     };
+
     backdrop.querySelector(".ritual-reveal-close")?.addEventListener("click", close);
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) close();
     });
+
+    backdrop.querySelectorAll(".ritual-reveal-card").forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+          try {
+            sessionStorage.setItem("hb_music_armed", "1");
+          } catch {}
+          return;
+        }
+        e.preventDefault();
+        navigateWithSilkCurtain(anchor.getAttribute("href"));
+      });
+    });
+
+    document.body.appendChild(scrim);
     document.body.appendChild(backdrop);
+
+    const G = window.gsap;
+    const panel = backdrop.querySelector(".ritual-reveal-panel");
+    if (G && panel) {
+      G.fromTo(scrim, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
+      G.fromTo(
+        panel,
+        { opacity: 0, scale: 0.88, y: 24 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.56, ease: "back.out(1.45)" }
+      );
+    }
   }
 
-  document.addEventListener("click", (e) => {
-    if (unlocked) return;
-    // Never hijack navigation links, buttons, controls, or the private #today date shortcut
-    if (e.target.closest("a, button, input, textarea, select, #today, .ritual-reveal-backdrop")) return;
+  /* =========================================================================
+   * Escalating Click Stage Choreographer (Only runs when ritualArmed === true!)
+   * ========================================================================= */
+  function resolveStage(step, total) {
+    if (step >= total) return "finale";
+    if (total >= 17) {
+      if (step <= 3) return "ripple";
+      if (step <= 6) return "cannons";
+      if (step <= 9) return "melody";
+      if (step <= 11) return "manga";
+      if (step <= 13) return "marvel";
+      if (step <= 15) return "space3d";
+      return "overdrive";
+    }
+    const pct = step / total;
+    if (pct <= 0.18) return "ripple";
+    if (pct <= 0.34) return "cannons";
+    if (pct <= 0.48) return "melody";
+    if (pct <= 0.58) return "manga";
+    if (pct <= 0.68) return "marvel";
+    if (pct <= 0.78) return "space3d";
+    return "overdrive";
+  }
 
+  function handleArmedClick(e) {
+    if (!triggerActive || !ritualArmed || unlocked) return;
+    if (
+      e.target.closest(
+        "a, button, input, textarea, select, label, #today, .ritual-reveal-backdrop, .spotlight-wrap, .spotlight-dropdown, .ritual-toast"
+      )
+    ) {
+      return;
+    }
+
+    ensureStageLayers();
     clicks += 1;
     document.body.classList.add("ritual-active");
-    document.documentElement.style.setProperty("--ritual-origin-y", `${Math.round(window.scrollY + window.innerHeight * 0.45)}px`);
     clearTimeout(idleTimer);
     idleTimer = setTimeout(resetCombo, IDLE_RESET_MS);
 
     const x = e.clientX;
     const y = e.clientY;
-    const pct = clicks / REQUIRED;
+    const nx = x / Math.max(1, w);
+    const ny = y / Math.max(1, h);
 
-    AudioSynth.stepNote(clicks, REQUIRED);
+    AudioSynth.stepNote(clicks, requiredClicks);
+    const stage = resolveStage(clicks, requiredClicks);
 
-    if (clicks >= REQUIRED) {
-      updateHud("超新星揭晓!!");
+    if (stage === "finale") {
+      updateBeadHud("超新星盛放!!");
       triggerGrandReveal();
       return;
     }
 
-    // Distinct, escalating multi-stage spectacle tailored to exact click progression
-    if (clicks === 1) {
-      spawnRing(x, y, 120, "#7dd3fc", 2.4);
-      spawnRing(x, y, 74, "#f5c56b", 1.8);
-    } else if (clicks === 2) {
-      spawnStars(x, y, 30);
-      spawnRing(x, y, 130, "#f5c56b", 2.2);
-      updateHud("星尘微光");
-    } else if (clicks === 3) {
-      spawnAuroraWave("rgba(56,189,248,0.48)", "rgba(245,197,107,0.42)");
-      spawnMusicNote(x, y);
-      spawnStars(x, y, 22);
-      updateHud("极光掠过");
-    } else if (clicks === 4) {
-      spawnFlowers(x, y, 26);
-      spawnMusicNote(x - 16, y);
-      spawnMusicNote(x + 16, y - 10);
-      updateHud("繁花初绽");
-    } else if (clicks === 5) {
-      spawnFirework(x, y, 1.05);
-      updateHud("金色烟火");
-    } else if (clicks === 6) {
-      spawnSupercar(y, 1, "#f5c56b");
-      spawnRing(x, y, 150, "#ff9f43", 2.6);
-      updateHud("霓虹超跑疾驰");
-    } else if (clicks === 7) {
-      spawnBirthdayCake(x, y);
-      spawnFirework(x, y - 40, 0.8);
-      updateHud("星光蛋糕降临");
-    } else if (clicks === 8) {
-      AudioSynth.startSymphony(390);
-      for (let i = 0; i < 6; i++) spawnMusicNote(x + (Math.random() - 0.5) * 140, y + (Math.random() - 0.5) * 80);
-      spawnAuroraWave("rgba(245,197,107,0.5)", "rgba(255,107,107,0.42)");
-      updateHud("旋律降临 · 乐符起飞");
-    } else if (clicks === 9) {
-      spawnFlowers(x, y, 36);
-      spawnFirework(x, y, 1.1, ["#ff8fab", "#ffd166", "#fff1cf"]);
-      updateHud("漫天花海");
-    } else if (pct <= 0.53) {
-      // Japanese Manga Dimension!
+    if (stage === "ripple") {
+      spawnWaterRipples(x, y, 0.92 + clicks * 0.14);
+      burst({
+        particleCount: 20 + clicks * 7,
+        spread: 56 + clicks * 8,
+        startVelocity: 22 + clicks * 3,
+        scalar: 0.76,
+        ticks: 140,
+        shapes: ["star", "circle"],
+        origin: { x: nx, y: ny },
+        colors: ["#fff4d4", "#f5c56b", "#7dd3fc", "#a7f3d0"]
+      });
+      if (clicks === 3) spawnAuroraRibbon();
+      updateBeadHud(clicks === 1 ? "星尘微光" : clicks === 2 ? "水波涟漪" : "极光流影");
+      return;
+    }
+
+    if (stage === "cannons") {
+      spawnWaterRipples(x, y, 1.15);
+      dualSideCannons(30 + (clicks - 4) * 6);
+      burst({
+        particleCount: 24,
+        spread: 72,
+        startVelocity: 26,
+        origin: { x: nx, y: ny },
+        colors: ["#ff9eb5", "#ffd166", "#fff1cf", "#7dd3fc"]
+      });
+      gsapBreathShell();
+      updateBeadHud(clicks === 4 ? "双侧礼炮" : clicks === 5 ? "花瓣弧线" : "微光律动");
+      return;
+    }
+
+    if (stage === "melody") {
+      spawnNeonStream(y, clicks % 2 === 0 ? -1 : 1, "#7dd3fc", "#f5c56b");
+      spawnStarlightCake(x, y);
+      burst({
+        particleCount: 38,
+        spread: 86,
+        startVelocity: 32,
+        shapes: ["star", "circle"],
+        origin: { x: nx, y: ny },
+        colors: ["#fff3d4", "#f5c56b", "#7dd3fc", "#ff9f43"]
+      });
+      if (!symphonyStarted) {
+        symphonyStarted = true;
+        AudioSynth.startSymphony(390);
+        for (let i = 0; i < 5; i++) {
+          spawnMusicNote(x + (Math.random() - 0.5) * 140, y + (Math.random() - 0.5) * 70);
+        }
+        updateBeadHud("流光轨迹 · 旋律启程");
+      } else if (clicks === 8 || clicks % 2 === 0) {
+        spawnAuroraRibbon("rgba(245,197,107,0.46)", "rgba(125,211,252,0.4)");
+        for (let i = 0; i < 6; i++) {
+          spawnMusicNote(w * (0.2 + Math.random() * 0.6), h * (0.3 + Math.random() * 0.4));
+        }
+        updateBeadHud("星光蛋糕 · 乐符飘升");
+      } else {
+        dualSideCannons(34, ["#fff3d4", "#f5c56b", "#ff9eb5", "#7dd3fc"]);
+        updateBeadHud("金色乐章");
+      }
+      return;
+    }
+
+    if (stage === "manga") {
       clearDimensionClasses();
+      resetShellTransform();
       document.body.classList.add("ritual-mode-manga");
-      pulseShake();
-      showComicPop("ドォン!! 漫画次元", x, y, "manga");
-      spawnStars(x, y, 32);
-      updateHud("二次元 · 日漫觉醒");
-    } else if (pct <= 0.62) {
-      // Marvel / Spider-Verse Pop-Art Comic Dimension!
+      gsapShakeShell(6);
+      showComicPop(clicks % 2 === 0 ? "ドォン!!" : "ドン!! 漫画次元", x, y, "manga");
+      burst({
+        particleCount: 44,
+        spread: 92,
+        startVelocity: 38,
+        shapes: ["star"],
+        origin: { x: nx, y: ny },
+        colors: ["#ffffff", "#e5e7eb", "#f5c56b"]
+      });
+      updateBeadHud("二次元 · 日漫分镜");
+      return;
+    }
+
+    if (stage === "marvel") {
       clearDimensionClasses();
+      resetShellTransform();
       document.body.classList.add("ritual-mode-marvel");
-      pulseShake();
-      showComicPop("BOOM!! POW!!", x, y, "marvel");
-      spawnFirework(x, y, 1.2, ["#ffe44d", "#ff2a76", "#00e8ff", "#ffffff"]);
-      updateHud("美漫波普 · 纵跃次元");
-    } else if (pct <= 0.72) {
-      // True 3D Extruded Space Dimension!
+      gsapShakeShell(6.5);
+      showComicPop(clicks % 2 === 0 ? "BOOM!! POW!!" : "WHAM!! ZAP!!", x, y, "marvel");
+      burst({
+        particleCount: 58,
+        spread: 100,
+        startVelocity: 42,
+        origin: { x: nx, y: ny },
+        colors: ["#ffe44d", "#ff2a76", "#00e8ff", "#ffffff"]
+      });
+      updateBeadHud("美漫波普 · 纵跃次元");
+      return;
+    }
+
+    if (stage === "space3d") {
       clearDimensionClasses();
       document.body.classList.add("ritual-mode-3d");
-      spawn3DCubes(10);
-      spawnSupercar(h * 0.65, -1, "#7dd3fc");
-      spawnFirework(x, y, 1.15);
-      AudioSynth.startSymphony(300);
-      updateHud("三次元 · 空间跃迁");
-    } else if (pct <= 0.86) {
-      // Swelling Overdrive!
-      clearDimensionClasses();
-      document.body.classList.add("ritual-mode-swell");
-      const scale = 1.018 + (pct - 0.72) * 0.25;
-      const tilt = (clicks % 2 === 0 ? 1 : -1) * 0.9;
-      document.body.style.setProperty("--ritual-scale", scale.toFixed(3));
-      document.body.style.setProperty("--ritual-tilt", `${tilt}deg`);
-      pulseShake();
-      spawnFirework(x, y, 1.25);
-      spawnFlowers(x, y, 24);
-      spawnBirthdayCake(w * (0.2 + Math.random() * 0.6), h * 0.62);
-      if (clicks % 2 === 0) spawnSupercar(h * (0.25 + Math.random() * 0.5), clicks % 4 === 0 ? 1 : -1, "#f5c56b");
-      updateHud("能量膨胀 · 蓄力冲刺");
-    } else {
-      // Final Critical Countdown (clicks 19..20)
-      clearDimensionClasses();
-      document.body.classList.add("ritual-mode-swell", "ritual-mode-marvel");
-      document.body.style.setProperty("--ritual-scale", "1.065");
-      pulseShake();
-      showComicPop(clicks === REQUIRED - 1 ? "还差最后 1 下!!" : `${REQUIRED - clicks}!!`, x, y, "marvel");
-      spawnFirework(x, y, 1.35);
-      spawnFirework(w - x, y * 0.8, 1.1);
-      spawnStars(x, y, 36);
-      AudioSynth.startSymphony(220);
-      updateHud(clicks === REQUIRED - 1 ? "临界引爆 · 最后 1 击!!" : "超新星临界!!");
+      gsapEnter3DShell();
+      spawn3DCubes(11);
+      spawnNeonStream(h * 0.64, -1, "#7dd3fc", "#fff3d4");
+      dualSideCannons(46, ["#7dd3fc", "#f5c56b", "#fff4d4", "#a7f3d0"]);
+      AudioSynth.startSymphony(305);
+      updateBeadHud("三次元 · 空间跃迁");
+      return;
     }
-  });
+
+    // Overdrive & Critical Sprint (Clicks 16 .. N-1)
+    const remaining = requiredClicks - clicks;
+    clearDimensionClasses();
+    document.body.classList.add("ritual-mode-swell");
+    if (remaining <= 2) document.body.classList.add("ritual-mode-marvel");
+
+    const pct = clicks / requiredClicks;
+    const targetScale = 1.018 + Math.max(0, pct - 0.72) * 0.18;
+    const tilt = (clicks % 2 === 0 ? 1 : -1) * 0.85;
+    gsapSwellShell(targetScale, tilt);
+    gsapShakeShell(remaining <= 2 ? 7 : 5.5);
+
+    dualSideCannons(42 + (remaining <= 2 ? 16 : 0));
+    burst({
+      particleCount: 56,
+      spread: 105,
+      startVelocity: 44,
+      origin: { x: nx, y: ny },
+      colors: ["#fff3d4", "#f5c56b", "#ff7b72", "#7dd3fc", "#ffd166"]
+    });
+    if (clicks % 2 === 0) spawnStarlightCake(w * (0.24 + Math.random() * 0.52), h * 0.62);
+    if (remaining <= 3) {
+      AudioSynth.startSymphony(225);
+      showComicPop(remaining === 1 ? "还差最后 1 下!!" : `${remaining}!!`, x, y, "marvel");
+      updateBeadHud(remaining === 1 ? "临界引爆 · 最后 1 下" : `临界冲刺 · 还差 ${remaining} 下`);
+    } else {
+      updateBeadHud("能量蓄力 · 礼炮齐发");
+    }
+  }
+
+  document.addEventListener("click", handleArmedClick);
+
+  /* =========================================================================
+   * Public Controller API for Spotlight Search
+   * ========================================================================= */
+  async function checkPassphrase(rawQuery) {
+    if (!triggerActive || !hashSet.size) return false;
+    const spaced = normalizePhrase(rawQuery);
+    if (!spaced) return false;
+    const hSpaced = await sha256Hex(spaced);
+    if (hashSet.has(hSpaced)) return true;
+    const compact = spaced.replace(/\s+/g, "");
+    if (compact && compact !== spaced) {
+      const hCompact = await sha256Hex(compact);
+      if (hashSet.has(hCompact)) return true;
+    }
+    return false;
+  }
+
+  function arm() {
+    if (!triggerActive) return false;
+    ritualArmed = true;
+    ensureStageLayers();
+    AudioSynth.unlockChime();
+    showLiquidGlassToast();
+    return true;
+  }
+
+  window.__EPOCH_RITUAL__ = {
+    isActive: () => triggerActive,
+    isArmed: () => ritualArmed,
+    getSteps: () => requiredClicks,
+    checkPassphrase,
+    arm,
+    // Expose pure-JS hash helper for verification/diagnostics
+    _sha256Fallback: sha256Fallback
+  };
+
+  /* =========================================================================
+   * Load Zero-PII Trigger Configuration
+   * ========================================================================= */
+  (async () => {
+    try {
+      const res = await fetch("data/pulse-trigger.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const trigger = await res.json();
+      const hashes = Array.isArray(trigger?.hashes)
+        ? trigger.hashes.map((h) => String(h || "").trim().toLowerCase()).filter(Boolean)
+        : [];
+      if (trigger?.active && Number(trigger.steps) > 0 && hashes.length > 0) {
+        triggerActive = true;
+        requiredClicks = Math.max(5, Number(trigger.steps) || 21);
+        hashSet = new Set(hashes);
+      }
+    } catch {
+      triggerActive = false;
+    } finally {
+      window.dispatchEvent(new CustomEvent("epoch:ritual-ready", { detail: { active: triggerActive } }));
+    }
+  })();
 })();
