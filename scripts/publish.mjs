@@ -96,10 +96,26 @@ function solarBirthdayCandidates(birthday, year) {
   if (!parsed) return [];
 
   if (String(birthday.calendar || "solar").toLowerCase() === "lunar") {
-    return [year - 1, year, year + 1].map((lunarYear) => {
-      const solar = Lunar.fromYmd(lunarYear, parsed.month, parsed.day).getSolar();
-      return `${solar.getYear()}-${String(solar.getMonth()).padStart(2, "0")}-${String(solar.getDay()).padStart(2, "0")}`;
-    });
+    const dates = [];
+    for (const lunarYear of [year - 1, year, year + 1]) {
+      let lunar = null;
+      try {
+        lunar = Lunar.fromYmd(lunarYear, parsed.month, parsed.day);
+      } catch {
+        // Some lunar months have 29 days in certain years; fall back gracefully from day 30 to 29.
+        if (parsed.day === 30) {
+          try {
+            lunar = Lunar.fromYmd(lunarYear, parsed.month, 29);
+          } catch {
+            lunar = null;
+          }
+        }
+      }
+      if (!lunar) continue;
+      const solar = lunar.getSolar();
+      dates.push(`${solar.getYear()}-${String(solar.getMonth()).padStart(2, "0")}-${String(solar.getDay()).padStart(2, "0")}`);
+    }
+    return dates;
   }
 
   return [`${year}-${String(parsed.month).padStart(2, "0")}-${String(parsed.day).padStart(2, "0")}`];
@@ -194,10 +210,26 @@ function copyBranchTo(branch, destination) {
   }
 }
 
+async function fetchWithTimeout(url, timeoutMs = 15000) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch(url, {
+        headers: { "user-agent": "DailySignal/1.0" },
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      if (response.ok) return response;
+      if (response.status < 500) return null;
+    } catch {
+      // retry once on transient timeout/network error
+    }
+  }
+  return null;
+}
+
 async function fetchJson(url) {
   try {
-    const response = await fetch(url, { headers: { "user-agent": "DailySignal/1.0" } });
-    if (!response.ok) return null;
+    const response = await fetchWithTimeout(url);
+    if (!response) return null;
     return await response.json();
   } catch {
     return null;
@@ -206,8 +238,8 @@ async function fetchJson(url) {
 
 async function fetchText(url) {
   try {
-    const response = await fetch(url, { headers: { "user-agent": "DailySignal/1.0" } });
-    if (!response.ok) return "";
+    const response = await fetchWithTimeout(url);
+    if (!response) return "";
     return await response.text();
   } catch {
     return "";

@@ -15,12 +15,14 @@ permissions:
   pages: write
   id-token: write
 
+# Prevent delayed scheduled runs from overlapping and racing on Pages deployment or gh-pages push.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout public shell
         uses: actions/checkout@v4
@@ -29,6 +31,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -44,11 +47,22 @@ jobs:
 
       - name: Clone private source
         run: |
-          GIT_SSH_COMMAND="ssh -i ~/.ssh/happybirthday -o IdentitiesOnly=yes" \
-            git clone --no-tags git@github.com:EpochHIT/HappyBirthday.git .source
-          cd .source
-          GIT_SSH_COMMAND="ssh -i ~/.ssh/happybirthday -o IdentitiesOnly=yes" \
-            git fetch origin "+refs/heads/*:refs/remotes/origin/*"
+          for attempt in 1 2 3; do
+            rm -rf .source
+            if GIT_SSH_COMMAND="ssh -i ~/.ssh/happybirthday -o IdentitiesOnly=yes -o ConnectTimeout=20" \
+              git clone --no-tags git@github.com:EpochHIT/HappyBirthday.git .source; then
+              cd .source
+              if GIT_SSH_COMMAND="ssh -i ~/.ssh/happybirthday -o IdentitiesOnly=yes -o ConnectTimeout=20" \
+                git fetch origin "+refs/heads/*:refs/remotes/origin/*"; then
+                exit 0
+              fi
+              cd ..
+            fi
+            echo "Clone/fetch attempt ${attempt} failed; retrying in 5s..."
+            sleep 5
+          done
+          echo "Failed to clone private source after 3 attempts." >&2
+          exit 1
 
       - name: Build public output
         run: npm run build
@@ -61,19 +75,51 @@ jobs:
         with:
           path: public
 
-      - name: Deploy Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-
       - name: Publish gh-pages
         run: |
           cd public
           git init -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .
-          git commit -m "Publish signal"
+          git add -A
+          git commit --allow-empty -m "Publish signal"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin gh-pages
+          for attempt in 1 2 3; do
+            if git push --force origin gh-pages; then
+              exit 0
+            fi
+            echo "gh-pages push attempt ${attempt} failed; retrying in 5s..."
+            sleep 5
+          done
+          echo "Failed to push gh-pages after 3 attempts." >&2
+          exit 1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      # Fix intermittent "No artifacts named github-pages were found" race caused by
+      # GitHub Artifacts API eventual consistency right after upload-pages-artifact.
+      - name: Wait for Pages artifact index
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in $(seq 1 12); do
+            count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+              --jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' 2>/dev/null || echo "0")
+            echo "Artifact check ${attempt}/12: found=${count}"
+            if [ "${count}" -ge 1 ]; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "Proceeding to deploy-pages after index wait..."
+
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
