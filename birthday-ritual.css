@@ -1,0 +1,557 @@
+/* =========================================================================
+ * V3 Secret Passphrase-Gated Birthday Ritual
+ * Watery Apple Liquid Glass Toast, Ring Counter Bead, Multi-Dimension FX,
+ * Luxury Reveal Card & Deep-Dusk Warm-Gold Cross-Page Curtain
+ * ========================================================================= */
+
+:root {
+  --ritual-toast-bg: linear-gradient(145deg, rgba(22, 31, 40, 0.78), rgba(12, 17, 24, 0.86));
+  --ritual-toast-border: rgba(255, 232, 182, 0.34);
+  --ritual-toast-shine: rgba(255, 255, 255, 0.34);
+  --ritual-toast-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.75),
+    0 0 36px -8px rgba(245, 197, 107, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --ritual-toast-title: #fff6e0;
+  --ritual-toast-sub: rgba(235, 244, 246, 0.82);
+
+  --ritual-bead-bg: linear-gradient(145deg, rgba(16, 24, 34, 0.76), rgba(10, 15, 22, 0.84));
+  --ritual-bead-border: rgba(255, 229, 173, 0.34);
+  --ritual-bead-shadow:
+    0 18px 46px -12px rgba(0, 0, 0, 0.65),
+    0 0 28px -6px rgba(245, 197, 107, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --ritual-bead-count: #fff5dc;
+  --ritual-bead-total: rgba(214, 246, 237, 0.54);
+  --ritual-bead-tag: #f5c56b;
+  --ritual-ring-track: rgba(255, 255, 255, 0.16);
+  --ritual-ring-c1: #72f0c8;
+  --ritual-ring-c2: #f5c56b;
+  --ritual-ring-c3: #ff8c69;
+}
+
+/* Warm Frosted Porcelain Liquid Glass in Daylight Field */
+body.field-light,
+body.field-light-preview {
+  --ritual-toast-bg: linear-gradient(145deg, rgba(255, 253, 248, 0.9), rgba(247, 242, 231, 0.94));
+  --ritual-toast-border: rgba(176, 114, 28, 0.32);
+  --ritual-toast-shine: rgba(255, 255, 255, 0.95);
+  --ritual-toast-shadow:
+    0 22px 54px -18px rgba(21, 36, 42, 0.24),
+    0 0 32px -10px rgba(176, 114, 28, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --ritual-toast-title: #1a2a30;
+  --ritual-toast-sub: rgba(45, 67, 72, 0.86);
+
+  --ritual-bead-bg: linear-gradient(145deg, rgba(255, 253, 248, 0.88), rgba(248, 243, 233, 0.92));
+  --ritual-bead-border: rgba(155, 93, 19, 0.28);
+  --ritual-bead-shadow:
+    0 18px 42px -14px rgba(21, 36, 42, 0.22),
+    0 0 24px -8px rgba(155, 93, 19, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --ritual-bead-count: #15242a;
+  --ritual-bead-total: rgba(21, 36, 42, 0.48);
+  --ritual-bead-tag: #9b5d13;
+  --ritual-ring-track: rgba(21, 36, 42, 0.13);
+  --ritual-ring-c1: #0e7c68;
+  --ritual-ring-c2: #c47a1c;
+  --ritual-ring-c3: #d9483b;
+}
+
+/* Restore dark theme variables when hovering Dark preview while in field-light */
+body.field-light.field-dark-preview {
+  --ritual-toast-bg: linear-gradient(145deg, rgba(22, 31, 40, 0.78), rgba(12, 17, 24, 0.86));
+  --ritual-toast-border: rgba(255, 232, 182, 0.34);
+  --ritual-toast-shine: rgba(255, 255, 255, 0.34);
+  --ritual-toast-shadow:
+    0 24px 60px -16px rgba(0, 0, 0, 0.75),
+    0 0 36px -8px rgba(245, 197, 107, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --ritual-toast-title: #fff6e0;
+  --ritual-toast-sub: rgba(235, 244, 246, 0.82);
+
+  --ritual-bead-bg: linear-gradient(145deg, rgba(16, 24, 34, 0.76), rgba(10, 15, 22, 0.84));
+  --ritual-bead-border: rgba(255, 229, 173, 0.34);
+  --ritual-bead-shadow:
+    0 18px 46px -12px rgba(0, 0, 0, 0.65),
+    0 0 28px -6px rgba(245, 197, 107, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --ritual-bead-count: #fff5dc;
+  --ritual-bead-total: rgba(214, 246, 237, 0.54);
+  --ritual-bead-tag: #f5c56b;
+  --ritual-ring-track: rgba(255, 255, 255, 0.16);
+  --ritual-ring-c1: #72f0c8;
+  --ritual-ring-c2: #f5c56b;
+  --ritual-ring-c3: #ff8c69;
+}
+
+body.ritual-active {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#ritual-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  pointer-events: none;
+}
+
+#ritual-confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 103;
+  pointer-events: none;
+}
+
+/* =========================================================================
+ * Watery Apple Liquid Glass 3-Second Passphrase Unlock Toast
+ * ========================================================================= */
+.ritual-toast {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 112;
+  transform: translateX(-50%);
+  width: min(444px, calc(100vw - 28px));
+  padding: 13px 20px 14px;
+  border-radius: 22px;
+  border: 1px solid var(--ritual-toast-border);
+  background: var(--ritual-toast-bg);
+  box-shadow: var(--ritual-toast-shadow);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  pointer-events: none;
+  overflow: hidden;
+  text-align: center;
+}
+
+.ritual-toast::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(280px 90px at 50% -15%, var(--ritual-toast-shine), transparent 72%),
+    linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.12) 48%, transparent 74%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.ritual-toast-title {
+  position: relative;
+  margin: 0 0 5px;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  color: var(--ritual-toast-title);
+}
+
+.ritual-toast-sub {
+  position: relative;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--ritual-toast-sub);
+}
+
+/* =========================================================================
+ * Liquid-Glass Circular Ring Floating Counter Bead (ritualArmed && clicks >= 1)
+ * ========================================================================= */
+.ritual-bead-hud {
+  position: fixed;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 94;
+  transform: translateX(-50%) translateY(18px) scale(0.92);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100vw - 28px);
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ritual-bead-border);
+  background: var(--ritual-bead-bg);
+  box-shadow: var(--ritual-bead-shadow);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease, border-color 240ms ease;
+}
+
+.ritual-bead-hud.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.ritual-bead-ring {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+}
+
+.ritual-bead-ring svg {
+  width: 38px;
+  height: 38px;
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.ritual-ring-track {
+  fill: none;
+  stroke: var(--ritual-ring-track);
+  stroke-width: 2.8;
+}
+
+.ritual-ring-progress {
+  fill: none;
+  stroke: url(#ritualRingGrad);
+  stroke-width: 3.3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(245, 197, 107, 0.48));
+}
+
+.ritual-ring-center {
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--ritual-bead-tag);
+}
+
+.ritual-bead-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ritual-bead-nums {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: ui-monospace, "Cascadia Mono", SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.ritual-bead-cur {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ritual-bead-count);
+}
+
+.ritual-bead-slash {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ritual-bead-total);
+}
+
+.ritual-bead-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ritual-bead-tag);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+/* =========================================================================
+ * Multi-Dimension Stage Overlays
+ * ========================================================================= */
+.ritual-dimension-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.26s ease;
+}
+
+/* Japanese Manga Halftone & Speed-Lines Dimension */
+body.ritual-mode-manga .shell {
+  filter: grayscale(0.92) contrast(1.66) brightness(1.06);
+  transition: filter 0.22s ease;
+}
+
+body.ritual-mode-manga .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.18) 1.25px, transparent 1.35px),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.13) 0deg 1deg, transparent 1deg 5deg);
+  background-size: 7px 7px, 100% 100%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 24%, black 86%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 24%, black 86%);
+}
+
+/* Marvel / Spider-Verse Pop-Art Dimension */
+body.ritual-mode-marvel .shell {
+  filter: saturate(1.9) contrast(1.4) hue-rotate(-8deg);
+  text-shadow: -2px 0 rgba(0, 232, 255, 0.72), 2px 0 rgba(255, 42, 118, 0.72);
+  transition: filter 0.22s ease;
+}
+
+body.ritual-mode-marvel .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    radial-gradient(circle, rgba(255, 214, 70, 0.24) 1.6px, transparent 1.7px),
+    linear-gradient(125deg, rgba(255, 42, 118, 0.18), transparent 46%, rgba(0, 224, 255, 0.18));
+  background-size: 10px 10px, 100% 100%;
+  box-shadow: inset 0 0 0 6px rgba(255, 214, 70, 0.45);
+}
+
+/* 3D Spatial Transition (safe local perspective via GSAP/CSS on .shell ONLY — NEVER on body!) */
+body.ritual-mode-3d .shell {
+  filter: saturate(1.28) contrast(1.12);
+  transition: filter 0.3s ease;
+}
+
+body.ritual-mode-3d .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.09) 1px, transparent 1px);
+  background-size: 46px 46px;
+  box-shadow: inset 0 0 90px rgba(56, 189, 248, 0.24);
+}
+
+body.ritual-mode-3d .shell section,
+body.ritual-mode-3d .shell article,
+body.ritual-mode-3d .shell aside {
+  box-shadow: -12px 18px 0 rgba(125, 211, 252, 0.16), -22px 30px 44px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Energy Charge Overdrive Aura */
+body.ritual-mode-swell .shell {
+  filter: saturate(1.52) brightness(1.1) contrast(1.2);
+  transition: filter 0.2s ease;
+}
+
+body.ritual-mode-swell .ritual-dimension-overlay {
+  opacity: 1;
+  box-shadow:
+    inset 0 0 96px rgba(245, 197, 107, 0.36),
+    inset 0 0 180px rgba(255, 104, 68, 0.24);
+}
+
+/* Supernova Screen Flash */
+.ritual-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    #ffffff 0%,
+    #fff4d6 34%,
+    rgba(245, 197, 107, 0.78) 68%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: scale(0.35);
+}
+
+/* Floating Comic Action Pop (Animated by GSAP) */
+.ritual-comic-pop {
+  position: fixed;
+  z-index: 96;
+  pointer-events: none;
+  padding: 7px 18px;
+  font-family: "PingFang SC", "Microsoft YaHei UI", Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 3.2vw, 40px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.ritual-comic-pop.is-manga {
+  color: #ffffff;
+  background: #0a0a0d;
+  border: 3px solid #ffffff;
+  box-shadow: 6px 6px 0 #ffffff;
+}
+
+.ritual-comic-pop.is-marvel {
+  color: #111116;
+  background: linear-gradient(135deg, #ffe44d, #ff9900);
+  border: 3px solid #111116;
+  box-shadow: 6px 6px 0 #ff2a76, -4px -4px 0 #00e8ff;
+}
+
+/* =========================================================================
+ * Climactic Warm-Gold / Crimson-Gold Luxury Reveal Card
+ * Scrim sits below confetti (100 < 103) while card sits above confetti (106)
+ * so celebratory fireworks burst vividly around the card without blocking text!
+ * ========================================================================= */
+.ritual-reveal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 7, 11, 0.76);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.ritual-reveal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 106;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ritual-reveal-panel {
+  position: relative;
+  width: min(620px, 100%);
+  padding: clamp(26px, 4vw, 38px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 221, 150, 0.46);
+  background:
+    radial-gradient(500px circle at 12% 8%, rgba(206, 46, 52, 0.48), transparent 64%),
+    radial-gradient(460px circle at 92% 92%, rgba(245, 197, 107, 0.3), transparent 62%),
+    linear-gradient(148deg, #270e11 0%, #190c10 48%, #1c140c 100%);
+  box-shadow:
+    0 34px 96px rgba(0, 0, 0, 0.76),
+    0 0 70px rgba(245, 197, 107, 0.2),
+    inset 0 1px 0 rgba(255, 240, 200, 0.28);
+  color: #fff6e8;
+  overflow: hidden;
+}
+
+.ritual-reveal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff6e8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.ritual-reveal-close:hover {
+  border-color: rgba(255, 214, 130, 0.65);
+  background: rgba(255, 214, 130, 0.16);
+}
+
+.ritual-reveal-eyebrow {
+  margin: 0 0 10px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #f5c56b;
+}
+
+.ritual-reveal-title {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ritual-reveal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ritual-reveal-card {
+  display: block;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 224, 162, 0.3);
+  background: rgba(18, 9, 10, 0.48);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 200ms ease, border-color 200ms ease, background 200ms ease, box-shadow 220ms ease;
+}
+
+.ritual-reveal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 224, 162, 0.78);
+  background: rgba(36, 16, 15, 0.66);
+  box-shadow: 0 14px 36px -14px rgba(245, 197, 107, 0.34);
+}
+
+.ritual-reveal-card .rc-label {
+  display: block;
+  font-size: 12px;
+  color: #f5c56b;
+  margin-bottom: 6px;
+}
+
+.ritual-reveal-card .rc-heading {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ritual-reveal-card .rc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.ritual-reveal-card .rc-tags b {
+  font-weight: 600;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 224, 162, 0.28);
+  background: rgba(255, 224, 162, 0.1);
+  color: #fff1cf;
+}
+
+.ritual-reveal-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 244, 228, 0.88);
+}
+
+.ritual-reveal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff3d4 0%, #f5c56b 60%, #e59c44 100%);
+  color: #1a0c0a;
+  font-size: 13.5px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px -8px rgba(245, 197, 107, 0.55);
+}
+
+/* =========================================================================
+ * Deep-Dusk Warm-Gold Cross-Page Silk Transition Curtain (420ms GSAP)
+ * ========================================================================= */
+.ritual-transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: all;
+  opacity: 0;
+  background:
+    radial-gradient(620px circle at 50% 44%, rgba(245, 197, 107, 0.28), transparent 60%),
+    radial-gradient(460px circle at 50% 56%, rgba(196, 86, 62, 0.16), transparent 65%),
+    linear-gradient(180deg, #0b090e 0%, #161015 52%, #09080c 100%);
+}

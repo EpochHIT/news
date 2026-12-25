@@ -1,0 +1,1680 @@
+{
+  "date": "2026-12-26",
+  "wallpapers": [
+    {
+      "title": "去户外透透气",
+      "caption": "峰区国家公园，德比郡，英格兰 (© Pete Rowbottom/Getty Images)",
+      "url": "https://www.bing.com/th?id=OHR.DerbyshireSnow_ZH-CN5725497492_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"
+    },
+    {
+      "title": "节日快乐！",
+      "caption": "冬日里的驯鹿，拉普兰大区，芬兰 (© Oliver Borchert/Shutterstock)",
+      "url": "https://www.bing.com/th?id=OHR.LittleReindeer_ZH-CN2132257653_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"
+    },
+    {
+      "title": "圣诞节前夜",
+      "caption": "圣诞集市上的雪花球，萨尔茨堡，奥地利 (© George Pachantouris/Getty Images)",
+      "url": "https://www.bing.com/th?id=OHR.SantaStockings_ZH-CN9883648008_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"
+    },
+    {
+      "title": "披上璀璨灯饰",
+      "caption": "穹顶餐厅，爱丁堡，苏格兰 (© Chris Mitchell Photography/Getty Images)",
+      "url": "https://www.bing.com/th?id=OHR.EdinburghHoliday_ZH-CN6209444620_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"
+    },
+    {
+      "title": "最长之夜的金色光芒",
+      "caption": "七孔桥，昆明湖，颐和园，北京，中国 (© bingdian/Getty Images)",
+      "url": "https://www.bing.com/th?id=OHR.KunmingSolstice_ZH-CN2654615633_1920x1080.jpg&rf=LaDigue_1920x1080.jpg&pid=hp"
+    },
+    {
+      "title": "2015: 2015 Garland–Rowlett tornado",
+      "caption": "On This Day · Wikipedia selected events",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/2015_Garland_tornado_over_highway.jpg/330px-2015_Garland_tornado_over_highway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    }
+  ],
+  "notes": [
+    {
+      "title": "开源 AI 支持者正组织起来应对华盛顿的政策博弈，可能影响开源模型监管、市场准入与美国 AI 竞争格局。",
+      "summary": "Open-source AI advocates are organizing for a policy fight in Washington, potentially shaping model regulation and market access.|",
+      "source": "Hacker News",
+      "time": "首次发现 2026-12-25 08:00",
+      "index": "01",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+    },
+    {
+      "title": "Hey Mint 是一款开源语音助手，直接融入 Mac 屏幕刘海区域，为桌面提供便捷的语音交互入口。",
+      "summary": "Open-source voice assistant that lives in your Mac&#x27;s notch",
+      "source": "Product Hunt",
+      "time": "发布 2026-12-25 05:16",
+      "index": "02",
+      "url": "https://www.producthunt.com/products/hey-mint"
+    },
+    {
+      "title": "TikTok 的无尽滚动机制被指带来 20 亿美元代价，引发对其商业模式社会成本的审视；另有神奇蘑菇药丸等待 FDA 审批，结果关系迷幻药治疗前景。",
+      "summary": "PLUS: A magic mushroom pill awaits its FDA verdict",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-18 23:30",
+      "index": "03",
+      "url": "https://www.therundown.ai/articles/tiktok-endless-scroll-costs-2b"
+    },
+    {
+      "title": "Claude 正被用于挖掘生物学中尚未被发现的规律，显示大模型加速科学研究的潜力；另附通过五个问题改善 AI 草稿的实用方法。",
+      "summary": "PLUS: Get better AI drafts with five questions",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-18 18:00",
+      "index": "04",
+      "url": "https://www.therundown.ai/articles/claude-digs-up-biology-s-hidden-secrets"
+    },
+    {
+      "title": "一家估值 206 亿美元的初创公司致力于为机器人提供通用“大脑”，而亚马逊也推出新款人形机器人，显示具身智能竞争持续升温。",
+      "summary": "PLUS: Amazon debuts a new humanoid",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-17 23:30",
+      "index": "05",
+      "url": "https://www.therundown.ai/articles/new-post-78cbba98e1a3148f"
+    },
+    {
+      "title": "四个州因安全风险起诉 AI 实验室，意味着行业面临更直接的司法与监管压力；另附让 ChatGPT 写出个人风格邮件的方法。",
+      "summary": "PLUS: Get ChatGPT to write emails that sound like you",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-17 19:00",
+      "index": "06",
+      "url": "https://www.therundown.ai/articles/four-states-sue-ai-labs-over-safety-risks"
+    },
+    {
+      "title": "Google 为音乐推出类似 Nano Banana 的新工具，拓展其生成式 AI 产品线；另介绍如何把客户邮件用 AI 转成报价计算器。",
+      "summary": "PLUS: Turn a client email into a quote calculator with AI",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-16 19:00",
+      "index": "07",
+      "url": "https://www.therundown.ai/articles/google-gives-music-its-own-nano-banana"
+    },
+    {
+      "title": "埃隆·马斯克将手机列为下一个前沿方向，可能再次搅动消费硬件市场；与此同时，Apple Watch 在 AI 功能上遭遇挫折。",
+      "summary": "PLUS: Apple Watch has AI setback",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-15 23:30",
+      "index": "08",
+      "url": "https://www.therundown.ai/articles/elon-musk-next-frontier-your-phone"
+    },
+    {
+      "title": "OpenAI 的 Skydive 可通过语音操控电脑，进一步展示 AI 代理直接执行桌面任务的能力；另附用 AI 将工作笔记转成发票的方法。",
+      "summary": "PLUS: Turn job notes into invoices with AI",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-15 18:00",
+      "index": "09",
+      "url": "https://www.therundown.ai/articles/openai-skydive-runs-your-computer-by-voice"
+    },
+    {
+      "title": "欧洲 AI 明星企业大举购入“机械手”力量，显示其向机器人与具身智能扩张的意图；同时一款可变形配送机器人正式登场。",
+      "summary": "PLUS: A shapeshifting delivery bot is here",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-14 23:30",
+      "index": "10",
+      "url": "https://www.therundown.ai/articles/europe-ai-prodigy-buys-an-army-of-hands"
+    },
+    {
+      "title": "OpenAI 重新赢得用户与社区青睐，反映其产品或策略调整取得成效；另附让 AI 基于企业业务知识自动回复邮件的方案。",
+      "summary": "PLUS: Answer emails with AI that knows your business",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-14 18:00",
+      "index": "11",
+      "url": "https://www.therundown.ai/articles/openai-wins-back-the-crowd"
+    },
+    {
+      "title": "英伟达将黄仁勋的薪水降至象征性的 1 美元，凸显其薪酬结构的特殊安排；与此同时，Google 的智能眼镜正式亮相。",
+      "summary": "PLUS: Google&#x27;s smart glasses are here",
+      "source": "The Rundown AI",
+      "time": "发布 2026-12-11 23:30",
+      "index": "12",
+      "url": "https://www.therundown.ai/articles/nvidia-cuts-huang-salary-to-1"
+    }
+  ],
+  "source": {
+    "name": "AI Daily",
+    "url": "https://news.stormzhang.ai/"
+  },
+  "academic": {
+    "papers": [
+      {
+        "index": "01",
+        "title": "Rethinking Scene Graphs in the Foundation Model Era: From Visual Relations to World-State Abstractions",
+        "summary": "Scene graphs were introduced to describe the objects in an image and the relations between them. Researchers have since extended them to environments observed from many viewpoints, to scenes that change over time, and to states over which embodied agents plan and act. Multimodal foundation models are trained to answer questions about objects, their attributes, and their relations without explicit scene graphs, so it is not evident when an explicit scene graph is worth building. This survey examines that question for scene graphs extracted at test time to reason or act, and for those used in training. We study scene graphs of images, text, videos, 3D scenes, and 4D sequences, how they represent space and time, and how they support downstream tasks. For each task, we ask whether a scene graph keeps all the information that the task needs, which we call state sufficiency, and how far published experiments show it. For construction, foundation models supply the vocabulary and the commonsense knowledge, whereas associating entities across observations and updating their states remain open. For use, controlled comparisons show that scene graphs contribute to retrieval, question answering, generation, and simulated navigation, and in the few studies that test it, a model that reads the scene graph alone scores lower than one that reads the raw input. The object states that manipulation needs come mostly from annotation or simulators, and no system yet learns to predict how a scene graph that it estimates itself changes under its own actions. For evaluation, existing metrics measure agreement with sparse annotation, and no standard protocol tests consistency across views or the correctness of updates. We conclude that explicit scene graphs remain worth maintaining for content that has to be checked independently of a foundation model, queried over time, edited, or reused across tasks.",
+        "authors": [
+          "Shengqiong Wu",
+          "Michael Ying Yang",
+          "Long Chen",
+          "Angela Dai"
+        ],
+        "categories": [
+          "cs.CV"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41457v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41457",
+        "pdf": "https://arxiv.org/pdf/2612.41457"
+      },
+      {
+        "index": "02",
+        "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+        "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module. We present Uspace, a native MLLM that unifies streaming spatial reasoning and 3D reconstruction. In a single causal pass over the incoming video, prediction heads decode per-frame dense depth and camera pose directly from the MLLM's hidden states, while the model draws on the same states to answer questions and decide when to respond as frames arrive. Uspace thus requires no external geometry module, as the MLLM itself serves as the online 3D reconstructor. Since online geometry relies on correspondence across frames while standard ViTs process frames independently, we introduce StreamLink, which adds early temporal modeling to the vision encoder and links each frame to past frames before its tokens enter the LLM. We train Uspace on a mixture of geometric and spatial instruction data, and find that geometric supervision in turn improves spatial reasoning. Uspace-4B matches the streaming reconstruction model CUT3R in Co3Dv2 pose and surpasses it in KITTI video depth, while the same weights reach 74.2 on VSI-Bench, the best among the compared spatial MLLMs. It further attains an answer-timing accuracy of 96.1% on Stream3D-Bench and processes each streamed frame in about 33 ms on a single GPU. These results suggest that 3D reconstruction and spatial reasoning, long handled by separate models, can be served by one simple MLLM.",
+        "authors": [
+          "Yiran Guan",
+          "Cheng Wang",
+          "Yuhan Liu",
+          "Pei Fu"
+        ],
+        "categories": [
+          "cs.CV"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41456v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41456",
+        "pdf": "https://arxiv.org/pdf/2612.41456"
+      },
+      {
+        "index": "03",
+        "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+        "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging. Existing approaches either require specialized training or rely on offline editing pipelines that disrupt interactive generation. We introduce WorldShop, a training-free framework for in-rollout world editing, enabling persistent modifications to previously generated content during ongoing exploration. Our key insight is to treat the model's context memory as the editing interface. WorldShop projects overlapping memory observations into a unified panorama, applies the requested edit, and synchronizes the changes across the stored latent history. The updated memory then guides subsequent generations through the model's existing autoregressive retrieval mechanism, allowing edits to persist across camera motion and revisits. Without requiring additional training or architectural modifications, WorldShop supports object replacement, insertion, removal, and restyling guided by text or reference images. Experiments demonstrate substantial improvements over existing baselines, achieving 97.0% local and 99.0% global edit success, compared with 80.0% and 38.0% for the strongest baseline, respectively.",
+        "authors": [
+          "Kiymet Akdemir",
+          "Yusuf Dalva",
+          "Pinar Yanardag"
+        ],
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41455v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41455",
+        "pdf": "https://arxiv.org/pdf/2612.41455"
+      },
+      {
+        "index": "04",
+        "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+        "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder. We pair each backbone with an independently trained 638M-parameter flow-matching action expert of identical design, and train the resulting policies, Q-VLA and W-WAM, on the same robot demonstrations and training schedules. Following Fast-WAM, W-WAM predicts future frames only during training, so both policies generate actions directly from the current observation at inference. W-WAM beats Q-VLA on most tasks: it wins 62 of 114 tasks across LIBERO, RoboTwin, and RoboCasa, with 20 ties, and achieves higher overall success on all three benchmarks. Under perturbations, it wins 29 of 40 tasks on LIBERO-Plus and 32 of 40 on LIBERO-Pro, and its lead in overall success grows from 1.05 percentage points on LIBERO to 6.43 and 9.08, respectively. Across four real-world tasks, W-WAM completes 78% of standard trials versus 72% for Q-VLA, and 40% versus 26.67% with distractors. The gap also widens with more data: on RoboCasa, doubling the demonstrations while halving the epochs raises W-WAM success from 60.25% to 64.92%, while Q-VLA declines from 57.25% to 51.50%. The advantage comes from video supervision: it raises success by 10.65-16.00 points across six benchmark and data-scale settings, and without it W-WAM trails Q-VLA in all six. Letting W-WAM's action expert also attend to future video tokens during both training and inference adds a further 0.50-4.67 points over standard W-WAM. Code repository: https://github.com/iPPLab/WAM-vs-VLA",
+        "authors": [
+          "Ying Wu",
+          "Boxuan Dong",
+          "Heshuai Li",
+          "Xuanchen Liu"
+        ],
+        "categories": [
+          "cs.RO",
+          "cs.AI",
+          "cs.CV"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41454v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41454",
+        "pdf": "https://arxiv.org/pdf/2612.41454"
+      },
+      {
+        "index": "05",
+        "title": "Motion World Models for Robot Control",
+        "summary": "We introduce Motion World Models (MWMs), a framework for language-conditioned robot control that jointly predicts future RGB frames, dense pixel motion, and relative depth with RGB-only visual conditioning. MWMs adapt a pretrained image-text-to-video diffusion model into a Motion Dreamer. Given the current RGB observation and a language instruction, the Motion Dreamer predicts a video using view tiling to combine camera views and all three modalities in each frame. The predicted motion and geometry make future scene changes explicit, providing richer cues for robot control than RGB alone. Then a transformer Action Expert maps the Motion Dreamer's internal features to robot action chunks in one forward pass. Our joint training design makes effective use of the pretrained diffusion model, enabling adaptation with limited data and modest fine-tuning. Joint motion and depth prediction also improves the quality of predicted RGB frames. Across multiple robot learning benchmarks, MWMs achieve higher task success rates than strong baselines, including RGB-only world models. We release the code and models at https://lostxine.github.io/MWMs/.",
+        "authors": [
+          "Xiang Li",
+          "Yichi Zhang",
+          "Kanchana Ranasinghe",
+          "Ryan Burgert"
+        ],
+        "categories": [
+          "cs.RO"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41448v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41448",
+        "pdf": "https://arxiv.org/pdf/2612.41448"
+      },
+      {
+        "index": "06",
+        "title": "Strongly Language-Centric Causal World Models",
+        "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip. We define language centricity along two dimensions: language granularity, measured by text tokens per frame and text update frequency, and language integration, how closely the language model and video generator work together. Arguing that language is a more effective way than pixels for a world model to handle cause and effect, we push language centricity along both dimensions: every few frames, a language model generates the next dense state, a fine-grained description that tries to capture as much as possible, and a flow-matching video generator acts only as a renderer for whatever the text leaves out. The two share attention over the interleaved history and are trained jointly, narrowing the information gap between text and video. We evaluate on the two central challenges of world models, rollout stability (drifting) and memory, and find that this strongly language-centric design greatly improves both.",
+        "authors": [
+          "Shengqu Cai",
+          "Jiuhai Chen",
+          "Zhiyang Xu",
+          "Hansheng Chen"
+        ],
+        "categories": [
+          "cs.CV",
+          "cs.AI"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41447v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41447",
+        "pdf": "https://arxiv.org/pdf/2612.41447"
+      },
+      {
+        "index": "07",
+        "title": "PixRenderer: VAE-Free Streaming Generative Reference Rendering",
+        "summary": "Generative reference renderers turn the rough output of a game engine or simulator into photorealistic video. Interactive use asks for efficiency, since each chunk must appear with little delay, and for controllability, since a reference can be anything from a precise depth map to a few coarse boxes. The 3D VAE in current renderers works against both: it slows down the input, tints the output with the colours of the reference, and takes longer to decode a chunk than few-step denoising takes to generate it. We present PixRenderer, a 5B VAE-free streaming generative renderer that runs entirely without one at inference. For the input, VAE-Free In-Context Structure Conditioning learns geometry from references with randomly changed colours and reuses the encoded structure across denoising steps, while a user-set adherence strength decides how closely each reference is followed, even after distillation to four steps. For the output, a Feature-Coupled Streaming Decoder maps the internal features of the frozen backbone straight to pixels with 2D convolutions and fuses them over time to keep motion smooth. At the same overall quality as an otherwise identical model with the 3D VAE, PixRenderer runs twice as fast on a single GPU, needs nearly half the peak memory, and responds 2.3x sooner. On two workstation GPUs, it reaches real time at 25.65 FPS. It also outperforms streaming renderers of similar size in general rendering, long-horizon rollouts, and geometry-conflict control, showing that speed need not come at the expense of quality or control.",
+        "authors": [
+          "Guian Fang",
+          "Dongyue Lu",
+          "Shengju Qian",
+          "Hanlin Chen"
+        ],
+        "categories": [
+          "cs.CV"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41443v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41443",
+        "pdf": "https://arxiv.org/pdf/2612.41443"
+      },
+      {
+        "index": "08",
+        "title": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
+        "summary": "Robots that repeatedly operate in one place should become seasoned, learning how users' activities change object arrangements. Studying this ability requires long histories linking object states to the activities behind their changes. We introduce Seasoned Place, a real-world benchmark spanning two rooms, 180 chronologically ordered sessions, and 362 object instances. It provides RGB-D, LiDAR, and IMU observations, persistent instance identities, per-session 6DoF poses and complete meshes, and event annotations explaining object changes. Five tasks evaluate both the construction of place histories and their use for mapping, prediction, and event inference. Experiments show that time supports prediction within familiar routines, while events become important when timestamp-event correspondence is disrupted. Under this condition, adding events to an LLM baseline using history and time raises receptacle accuracy on changed objects from 39.5% to 79.9%. These findings establish the importance of evaluating temporal regularities and activity context separately when developing seasoned robots.",
+        "authors": [
+          "Jonguk Cheon",
+          "Jeonghwa Heo",
+          "Seokjin Park",
+          "Yeonsoo Park"
+        ],
+        "categories": [
+          "cs.RO",
+          "cs.CV"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41439v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41439",
+        "pdf": "https://arxiv.org/pdf/2612.41439"
+      },
+      {
+        "index": "09",
+        "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+        "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations. Yet scaling tasks within a single simulator still shares one physical model; training across simulators introduces variations in appearance, dynamics, and embodiment that complicate exploration and training, but can improve generalization. We introduce RUA-R1, a generalist RUA trained from Qwen3.8-27B via online RL alone across 13,890 scenarios spanning seven simulators, five physics engines, and ten robot embodiments. To support learning at this scale, RUA-Harness enables cross-embodiment exploration through 3D geometric perception, action chunking, and a shared coordinate frame; RUA-Infra balances asynchronous rollouts despite a 20x episode-duration skew; and DAGPO (Decoupled Asynchronous Group Policy Optimization) pairs asynchronous optimization with a progressive frontier curriculum. Our central finding is that simulator diversity changes how physical generalization scales with experience. At a fixed update budget, training on more simulators improves sample efficiency and transfer. As interaction scales, uniform training in fixed domains plateaus, whereas pairing broader simulator and task coverage with frontier sampling sustains gains across unseen perturbations, simulators, and embodiments. Across LIBERO, LIBERO-PRO, RoboLab-120, and RoboTwin 2.0, RUA-R1 reaches 80.0% average success (+60.1 percentage points over Qwen3.8-27B), achieving 89.0% on LIBERO and 88.3% on zero-shot LIBERO-PRO while preserving general multimodal, math, and coding capabilities. RUA-R1 transfers zero-shot to four single- and dual-arm physical robot platforms, matching GPT-6 Astra in paired trials with up to a 3.1x end-to-end speedup.",
+        "authors": [
+          "Zhexuan Xu",
+          "Yuchen Yan",
+          "Zuojun Li",
+          "Ke Cheng"
+        ],
+        "categories": [
+          "cs.RO",
+          "cs.AI"
+        ],
+        "published": "2026-12-24",
+        "arxiv": "http://arxiv.org/abs/2612.41437v1",
+        "alphaxiv": "https://www.alphaxiv.org/abs/2612.41437",
+        "pdf": "https://arxiv.org/pdf/2612.41437"
+      }
+    ],
+    "awards": [
+      {
+        "label": "RSS",
+        "title": "Outstanding Paper Award archive",
+        "url": "https://roboticsfoundation.org/awards/best-paper-award/"
+      },
+      {
+        "label": "ICRA",
+        "title": "Awards and finalists",
+        "url": "https://ewh.ieee.org/soc/ras/conf/fullysponsored/icra/ICRA2025/2025.ieee-icra.org/program/awards-and-finalists/index.html"
+      },
+      {
+        "label": "CoRL",
+        "title": "Best Paper Awards",
+        "url": "https://2025.corl.org/program/awards"
+      }
+    ],
+    "resources": [
+      {
+        "label": "alphaXiv",
+        "title": "Social reading for arXiv papers",
+        "url": "https://www.alphaxiv.org/"
+      },
+      {
+        "label": "arXiv cs.RO",
+        "title": "Robotics preprints",
+        "url": "https://arxiv.org/list/cs.RO/recent"
+      },
+      {
+        "label": "IEEE T-RO",
+        "title": "Transactions on Robotics",
+        "url": "https://www.ieee-ras.org/publications/t-ro"
+      },
+      {
+        "label": "Papers with Code",
+        "title": "Robotics tasks and benchmarks",
+        "url": "https://paperswithcode.com/area/robots"
+      },
+      {
+        "label": "Semantic Scholar",
+        "title": "Citation graph and paper metadata",
+        "url": "https://www.semanticscholar.org/product/api"
+      },
+      {
+        "label": "Hugging Face",
+        "title": "Daily ML paper reading surface",
+        "url": "https://huggingface.co/papers"
+      }
+    ],
+    "projects": [
+      {
+        "label": "MCP",
+        "title": "academic-search-mcp",
+        "summary": "Multi-source academic search as an MCP server; useful as a design reference for future deeper search.",
+        "url": "https://github.com/Linductor-alkaid/academic-search-mcp"
+      },
+      {
+        "label": "Graph",
+        "title": "OpenAlex",
+        "summary": "Open scholarly graph for works, authors, venues, institutions, and topic exploration.",
+        "url": "https://openalex.org/"
+      },
+      {
+        "label": "Benchmarks",
+        "title": "Papers with Code",
+        "summary": "Task pages and benchmark tables make papers easier to compare after the first skim.",
+        "url": "https://paperswithcode.com/"
+      }
+    ],
+    "lanes": [
+      "Robot learning",
+      "Embodied AI",
+      "SLAM / VIO",
+      "Manipulation",
+      "Autonomous systems",
+      "VLM / LLM agents"
+    ]
+  },
+  "finance": {
+    "markets": [
+      {
+        "symbol": "^GSPC",
+        "label": "S&P 500",
+        "group": "US",
+        "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+        "price": 7430.93017578125,
+        "currency": "USD",
+        "change": 3.454796026711292,
+        "closes": [
+          7182.78,
+          7297.49,
+          7344.73,
+          7404.2,
+          7401.26,
+          7405.98,
+          7297.07,
+          7222.54,
+          7257.08,
+          7258.07,
+          7046.57,
+          7066.17,
+          6984.58,
+          6893.46,
+          6974.08,
+          7196.6,
+          7301.33,
+          7349.16,
+          7318.07,
+          7378.44,
+          7430.93
+        ],
+        "candles": [
+          {
+            "open": 7239.39,
+            "high": 7287.51,
+            "low": 7157.31,
+            "close": 7258.07
+          },
+          {
+            "open": 7206.08,
+            "high": 7266.13,
+            "low": 7038.67,
+            "close": 7046.57
+          },
+          {
+            "open": 7035.73,
+            "high": 7124.74,
+            "low": 7029.13,
+            "close": 7066.17
+          },
+          {
+            "open": 7081.46,
+            "high": 7126.6,
+            "low": 6983.69,
+            "close": 6984.58
+          },
+          {
+            "open": 7019.08,
+            "high": 7025.14,
+            "low": 6893.32,
+            "close": 6893.46
+          },
+          {
+            "open": 6929.51,
+            "high": 6993.77,
+            "low": 6885.91,
+            "close": 6974.08
+          },
+          {
+            "open": 7055.47,
+            "high": 7198.5,
+            "low": 7055.47,
+            "close": 7196.6
+          },
+          {
+            "open": 7199.26,
+            "high": 7317.13,
+            "low": 7181.06,
+            "close": 7301.33
+          },
+          {
+            "open": 7345.25,
+            "high": 7366.67,
+            "low": 7316.62,
+            "close": 7349.16
+          },
+          {
+            "open": 7313.68,
+            "high": 7322.54,
+            "low": 7277.36,
+            "close": 7318.07
+          },
+          {
+            "open": 7316.93,
+            "high": 7380.31,
+            "low": 7301.82,
+            "close": 7378.44
+          },
+          {
+            "open": 7396.35,
+            "high": 7436.59,
+            "low": 7393.87,
+            "close": 7430.93
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "^IXIC",
+        "label": "Nasdaq",
+        "group": "US",
+        "url": "https://finance.yahoo.com/quote/%5EIXIC/",
+        "price": 25187.150390625,
+        "currency": "USD",
+        "change": 6.789464662348987,
+        "closes": [
+          23585.801,
+          24129.5,
+          24479.211,
+          24800.051,
+          24689.01,
+          24773.02,
+          24186.779,
+          23826.039,
+          24026.109,
+          24063.381,
+          23334.34,
+          23587.961,
+          23308.75,
+          23106.43,
+          23448.5,
+          24420.18,
+          24888.18,
+          25017.279,
+          24745.98,
+          25028.961,
+          25187.15
+        ],
+        "candles": [
+          {
+            "open": 23920.439,
+            "high": 24159.43,
+            "low": 23674.98,
+            "close": 24063.381
+          },
+          {
+            "open": 23872.02,
+            "high": 24194.92,
+            "low": 23303.289,
+            "close": 23334.34
+          },
+          {
+            "open": 23358.51,
+            "high": 23717.381,
+            "low": 23278.07,
+            "close": 23587.961
+          },
+          {
+            "open": 23623.199,
+            "high": 23914.221,
+            "low": 23305.5,
+            "close": 23308.75
+          },
+          {
+            "open": 23525.23,
+            "high": 23543.52,
+            "low": 23104.199,
+            "close": 23106.43
+          },
+          {
+            "open": 23349.529,
+            "high": 23543.52,
+            "low": 23045.119,
+            "close": 23448.5
+          },
+          {
+            "open": 23881.119,
+            "high": 24424.711,
+            "low": 23860.51,
+            "close": 24420.18
+          },
+          {
+            "open": 24399.77,
+            "high": 24897.029,
+            "low": 24312.74,
+            "close": 24888.18
+          },
+          {
+            "open": 25069.1,
+            "high": 25174.381,
+            "low": 24881.689,
+            "close": 25017.279
+          },
+          {
+            "open": 24737.41,
+            "high": 24793.6,
+            "low": 24559.449,
+            "close": 24745.98
+          },
+          {
+            "open": 24721.83,
+            "high": 25039.289,
+            "low": 24659.301,
+            "close": 25028.961
+          },
+          {
+            "open": 25111.051,
+            "high": 25258.41,
+            "low": 25108.721,
+            "close": 25187.15
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "NVDA",
+        "label": "NVIDIA",
+        "group": "AI",
+        "url": "https://finance.yahoo.com/quote/NVDA/",
+        "price": 141.8300018310547,
+        "currency": "USD",
+        "change": -5.003349677168795,
+        "closes": [
+          149.3,
+          150.49,
+          152.55,
+          156.67,
+          151.72,
+          150.57,
+          138.81,
+          130.87,
+          129.86,
+          132.82,
+          125.57,
+          127.53,
+          123.62,
+          119.22,
+          123.28,
+          137.77,
+          141.22,
+          141.44,
+          134.93,
+          140.81,
+          141.83
+        ],
+        "candles": [
+          {
+            "open": 129.96,
+            "high": 134.39,
+            "low": 128.76,
+            "close": 132.82
+          },
+          {
+            "open": 130.74,
+            "high": 132.89,
+            "low": 125.08,
+            "close": 125.57
+          },
+          {
+            "open": 125.35,
+            "high": 128.92,
+            "low": 123.88,
+            "close": 127.53
+          },
+          {
+            "open": 127.31,
+            "high": 129.67,
+            "low": 123.54,
+            "close": 123.62
+          },
+          {
+            "open": 123.14,
+            "high": 123.57,
+            "low": 119.11,
+            "close": 119.22
+          },
+          {
+            "open": 121.57,
+            "high": 124.44,
+            "low": 118.25,
+            "close": 123.28
+          },
+          {
+            "open": 130.41,
+            "high": 138.46,
+            "low": 130.35,
+            "close": 137.77
+          },
+          {
+            "open": 137.69,
+            "high": 141.72,
+            "low": 134.57,
+            "close": 141.22
+          },
+          {
+            "open": 145.02,
+            "high": 145.93,
+            "low": 140.19,
+            "close": 141.44
+          },
+          {
+            "open": 134.9,
+            "high": 136.45,
+            "low": 133.89,
+            "close": 134.93
+          },
+          {
+            "open": 133.91,
+            "high": 141.33,
+            "low": 133.61,
+            "close": 140.81
+          },
+          {
+            "open": 140.02,
+            "high": 143.57,
+            "low": 139.88,
+            "close": 141.83
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "MSFT",
+        "label": "Microsoft",
+        "group": "AI",
+        "url": "https://finance.yahoo.com/quote/MSFT/",
+        "price": 466.6300048828125,
+        "currency": "USD",
+        "change": -4.7557790176744446,
+        "closes": [
+          489.93,
+          492.85,
+          487.2,
+          475.46,
+          476.54,
+          467.11,
+          450,
+          458.57,
+          476.88,
+          457.89,
+          441.6,
+          439.91,
+          428.19,
+          422.28,
+          422.29,
+          439.2,
+          452.15,
+          458.76,
+          458.91,
+          460.21,
+          466.63
+        ],
+        "candles": [
+          {
+            "open": 465.75,
+            "high": 470.88,
+            "low": 453.55,
+            "close": 457.89
+          },
+          {
+            "open": 452.72,
+            "high": 463.36,
+            "low": 440.65,
+            "close": 441.6
+          },
+          {
+            "open": 436.99,
+            "high": 443.25,
+            "low": 435.7,
+            "close": 439.91
+          },
+          {
+            "open": 441,
+            "high": 443.05,
+            "low": 427.95,
+            "close": 428.19
+          },
+          {
+            "open": 434.05,
+            "high": 436.3,
+            "low": 421.42,
+            "close": 422.28
+          },
+          {
+            "open": 423.4,
+            "high": 426.3,
+            "low": 418.67,
+            "close": 422.29
+          },
+          {
+            "open": 431.29,
+            "high": 441.96,
+            "low": 430.91,
+            "close": 439.2
+          },
+          {
+            "open": 445.22,
+            "high": 453.76,
+            "low": 441.78,
+            "close": 452.15
+          },
+          {
+            "open": 460.55,
+            "high": 465.74,
+            "low": 458.32,
+            "close": 458.76
+          },
+          {
+            "open": 460.5,
+            "high": 462.65,
+            "low": 455.35,
+            "close": 458.91
+          },
+          {
+            "open": 458.58,
+            "high": 460.32,
+            "low": 454.6,
+            "close": 460.21
+          },
+          {
+            "open": 465.28,
+            "high": 466.88,
+            "low": 462.58,
+            "close": 466.63
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "BABA",
+        "label": "Alibaba ADR",
+        "group": "China",
+        "url": "https://finance.yahoo.com/quote/BABA/",
+        "price": 85.29000091552734,
+        "currency": "USD",
+        "change": -1.1245086907964614,
+        "closes": [
+          86.26,
+          89.68,
+          88.03,
+          88.55,
+          88.24,
+          87.26,
+          85.38,
+          86.44,
+          86.95,
+          87.55,
+          85.29,
+          87.22,
+          85.35,
+          82.9,
+          82.92,
+          83.58,
+          83.64,
+          84.72,
+          84.65,
+          85.12,
+          85.29
+        ],
+        "candles": [
+          {
+            "open": 87.78,
+            "high": 88.63,
+            "low": 86.41,
+            "close": 87.55
+          },
+          {
+            "open": 87.035,
+            "high": 88.08,
+            "low": 85.17,
+            "close": 85.29
+          },
+          {
+            "open": 87.09,
+            "high": 88.33,
+            "low": 86.77,
+            "close": 87.22
+          },
+          {
+            "open": 87.05,
+            "high": 87.255,
+            "low": 84.9,
+            "close": 85.35
+          },
+          {
+            "open": 85.35,
+            "high": 85.518,
+            "low": 82.87,
+            "close": 82.9
+          },
+          {
+            "open": 83.25,
+            "high": 83.73,
+            "low": 82.19,
+            "close": 82.92
+          },
+          {
+            "open": 83.83,
+            "high": 84.24,
+            "low": 83.34,
+            "close": 83.58
+          },
+          {
+            "open": 82.58,
+            "high": 84.25,
+            "low": 82.16,
+            "close": 83.64
+          },
+          {
+            "open": 85.65,
+            "high": 86.12,
+            "low": 84.7,
+            "close": 84.72
+          },
+          {
+            "open": 83.03,
+            "high": 84.7,
+            "low": 82.74,
+            "close": 84.65
+          },
+          {
+            "open": 84.82,
+            "high": 85.27,
+            "low": 83.95,
+            "close": 85.12
+          },
+          {
+            "open": 85.73,
+            "high": 85.98,
+            "low": 85.15,
+            "close": 85.29
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "0700.HK",
+        "label": "Tencent",
+        "group": "HK",
+        "url": "https://finance.yahoo.com/quote/0700.HK/",
+        "price": 358.79998779296875,
+        "currency": "HKD",
+        "change": 5.035123355425522,
+        "closes": [
+          337.4,
+          341,
+          352,
+          359.2,
+          350,
+          345,
+          341.8,
+          334.4,
+          339.2,
+          349.4,
+          347.6,
+          349.4,
+          347.2,
+          351.2,
+          345.4,
+          342.4,
+          342,
+          341,
+          349.4,
+          344.6,
+          360.6,
+          358.8
+        ],
+        "candles": [
+          {
+            "open": 346.6,
+            "high": 350.4,
+            "low": 344.6,
+            "close": 347.6
+          },
+          {
+            "open": 346,
+            "high": 354,
+            "low": 344.4,
+            "close": 349.4
+          },
+          {
+            "open": 345.8,
+            "high": 347.6,
+            "low": 339.2,
+            "close": 347.2
+          },
+          {
+            "open": 354,
+            "high": 356.6,
+            "low": 349.6,
+            "close": 351.2
+          },
+          {
+            "open": 345,
+            "high": 347.8,
+            "low": 343.4,
+            "close": 345.4
+          },
+          {
+            "open": 339,
+            "high": 343.8,
+            "low": 338.2,
+            "close": 342.4
+          },
+          {
+            "open": 340,
+            "high": 343.4,
+            "low": 337.6,
+            "close": 342
+          },
+          {
+            "open": 343.4,
+            "high": 347.6,
+            "low": 339,
+            "close": 341
+          },
+          {
+            "open": 341,
+            "high": 351,
+            "low": 341,
+            "close": 349.4
+          },
+          {
+            "open": 352.2,
+            "high": 352.4,
+            "low": 343.4,
+            "close": 344.6
+          },
+          {
+            "open": 351.6,
+            "high": 368,
+            "low": 350.2,
+            "close": 360.6
+          },
+          {
+            "open": 358.8,
+            "high": 358.8,
+            "low": 358.8,
+            "close": 358.8
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "1810.HK",
+        "label": "Xiaomi",
+        "group": "HK",
+        "url": "https://finance.yahoo.com/quote/1810.HK/",
+        "price": 25.219999313354492,
+        "currency": "HKD",
+        "change": -4.830191270360407,
+        "closes": [
+          26.56,
+          26.6,
+          27.8,
+          26.72,
+          25.66,
+          24.92,
+          24.44,
+          24.02,
+          24.2,
+          24.96,
+          24.66,
+          24.28,
+          24.1,
+          25.2,
+          25.1,
+          24.64,
+          24.16,
+          24.22,
+          24.7,
+          24.46,
+          24.7,
+          25.22
+        ],
+        "candles": [
+          {
+            "open": 25.02,
+            "high": 25.38,
+            "low": 24.64,
+            "close": 24.66
+          },
+          {
+            "open": 24.52,
+            "high": 24.72,
+            "low": 24.24,
+            "close": 24.28
+          },
+          {
+            "open": 23.8,
+            "high": 24.28,
+            "low": 23.72,
+            "close": 24.1
+          },
+          {
+            "open": 24.34,
+            "high": 25.54,
+            "low": 24.32,
+            "close": 25.2
+          },
+          {
+            "open": 24.9,
+            "high": 25.36,
+            "low": 24.84,
+            "close": 25.1
+          },
+          {
+            "open": 24.94,
+            "high": 24.94,
+            "low": 24.36,
+            "close": 24.64
+          },
+          {
+            "open": 24.4,
+            "high": 24.62,
+            "low": 24.14,
+            "close": 24.16
+          },
+          {
+            "open": 24.4,
+            "high": 24.78,
+            "low": 24.14,
+            "close": 24.22
+          },
+          {
+            "open": 24.26,
+            "high": 24.78,
+            "low": 24.26,
+            "close": 24.7
+          },
+          {
+            "open": 24.6,
+            "high": 24.84,
+            "low": 24.2,
+            "close": 24.46
+          },
+          {
+            "open": 24.52,
+            "high": 25.34,
+            "low": 24.52,
+            "close": 24.7
+          },
+          {
+            "open": 25.22,
+            "high": 25.22,
+            "low": 25.22,
+            "close": 25.22
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "002594.SZ",
+        "label": "BYD",
+        "group": "CN",
+        "url": "https://finance.yahoo.com/quote/002594.SZ/",
+        "price": 74.69999694824219,
+        "currency": "CNY",
+        "change": 0.3357958498961398,
+        "closes": [
+          73.62,
+          76.13,
+          75.98,
+          76.82,
+          73.85,
+          73.57,
+          72.2,
+          73.63,
+          72.89,
+          71.56,
+          72.69,
+          73.36,
+          77.15,
+          76.66,
+          74.91,
+          74.59,
+          74.45,
+          75.18,
+          74.66,
+          74.95,
+          74.24,
+          74.7
+        ],
+        "candles": [
+          {
+            "open": 71.34,
+            "high": 73.29,
+            "low": 71.34,
+            "close": 72.69
+          },
+          {
+            "open": 72,
+            "high": 73.64,
+            "low": 71.7,
+            "close": 73.36
+          },
+          {
+            "open": 73.54,
+            "high": 78.69,
+            "low": 73.54,
+            "close": 77.15
+          },
+          {
+            "open": 76.8,
+            "high": 77.29,
+            "low": 76.08,
+            "close": 76.66
+          },
+          {
+            "open": 76,
+            "high": 76,
+            "low": 74.15,
+            "close": 74.91
+          },
+          {
+            "open": 74.91,
+            "high": 75.88,
+            "low": 74.52,
+            "close": 74.59
+          },
+          {
+            "open": 75.15,
+            "high": 75.38,
+            "low": 74.03,
+            "close": 74.45
+          },
+          {
+            "open": 74.5,
+            "high": 76.08,
+            "low": 74.5,
+            "close": 75.18
+          },
+          {
+            "open": 75.2,
+            "high": 75.56,
+            "low": 74.33,
+            "close": 74.66
+          },
+          {
+            "open": 74.66,
+            "high": 75.12,
+            "low": 74.5,
+            "close": 74.95
+          },
+          {
+            "open": 74.9,
+            "high": 75.21,
+            "low": 74,
+            "close": 74.24
+          },
+          {
+            "open": 74.5,
+            "high": 75.85,
+            "low": 73.8,
+            "close": 74.7
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "300750.SZ",
+        "label": "CATL",
+        "group": "CN",
+        "url": "https://finance.yahoo.com/quote/300750.SZ/",
+        "price": 206.39999389648438,
+        "currency": "CNY",
+        "change": -0.9691988725686109,
+        "closes": [
+          204.22,
+          215.89,
+          218.8,
+          220,
+          212.8,
+          211.65,
+          205.02,
+          205.8,
+          201.25,
+          199.58,
+          202.12,
+          206.34,
+          207.84,
+          205.3,
+          206.16,
+          206.73,
+          205.3,
+          208.8,
+          207.76,
+          209.72,
+          206.41,
+          206.4
+        ],
+        "candles": [
+          {
+            "open": 201.58,
+            "high": 204.98,
+            "low": 200,
+            "close": 202.12
+          },
+          {
+            "open": 198.8,
+            "high": 207.48,
+            "low": 197.8,
+            "close": 206.34
+          },
+          {
+            "open": 206.99,
+            "high": 210.55,
+            "low": 205.76,
+            "close": 207.84
+          },
+          {
+            "open": 207.88,
+            "high": 207.88,
+            "low": 201.88,
+            "close": 205.3
+          },
+          {
+            "open": 204.2,
+            "high": 207.99,
+            "low": 202.89,
+            "close": 206.16
+          },
+          {
+            "open": 207,
+            "high": 209.66,
+            "low": 205.48,
+            "close": 206.73
+          },
+          {
+            "open": 209,
+            "high": 210.83,
+            "low": 205.25,
+            "close": 205.3
+          },
+          {
+            "open": 204.68,
+            "high": 209.9,
+            "low": 204.66,
+            "close": 208.8
+          },
+          {
+            "open": 208.38,
+            "high": 213.31,
+            "low": 207.65,
+            "close": 207.76
+          },
+          {
+            "open": 209.5,
+            "high": 211.76,
+            "low": 208.5,
+            "close": 209.72
+          },
+          {
+            "open": 209.71,
+            "high": 210.36,
+            "low": 206.2,
+            "close": 206.41
+          },
+          {
+            "open": 206.2,
+            "high": 208.78,
+            "low": 205.6,
+            "close": 206.4
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "GC=F",
+        "label": "Gold",
+        "group": "Macro",
+        "url": "https://finance.yahoo.com/quote/GC=F/",
+        "price": 3646.699951171875,
+        "currency": "USD",
+        "change": 3.136486815211898,
+        "closes": [
+          3535.8,
+          3639.6,
+          3665.8,
+          3627.7,
+          3679.5,
+          3770.9,
+          3783.3,
+          3784.8,
+          3797.1,
+          3801.8,
+          3745.8,
+          3743.7,
+          3689.6,
+          3738.1,
+          3638.8,
+          3734.6,
+          3677.9,
+          3635.9,
+          3607.3,
+          3618.6,
+          3646.7
+        ],
+        "candles": [
+          {
+            "open": 3784.1,
+            "high": 3881.2,
+            "low": 3740,
+            "close": 3801.8
+          },
+          {
+            "open": 3857.7,
+            "high": 3867.1,
+            "low": 3702.9,
+            "close": 3745.8
+          },
+          {
+            "open": 3704.9,
+            "high": 3763.1,
+            "low": 3662.3,
+            "close": 3743.7
+          },
+          {
+            "open": 3756.3,
+            "high": 3770.5,
+            "low": 3675.8,
+            "close": 3689.6
+          },
+          {
+            "open": 3686.1,
+            "high": 3748.2,
+            "low": 3673.3,
+            "close": 3738.1
+          },
+          {
+            "open": 3725,
+            "high": 3727.2,
+            "low": 3632.7,
+            "close": 3638.8
+          },
+          {
+            "open": 3675.7,
+            "high": 3739.1,
+            "low": 3671,
+            "close": 3734.6
+          },
+          {
+            "open": 3717.5,
+            "high": 3731.8,
+            "low": 3644.2,
+            "close": 3677.9
+          },
+          {
+            "open": 3677.9,
+            "high": 3708,
+            "low": 3628.8,
+            "close": 3635.9
+          },
+          {
+            "open": 3635.6,
+            "high": 3646.4,
+            "low": 3583.9,
+            "close": 3607.3
+          },
+          {
+            "open": 3616.1,
+            "high": 3642.2,
+            "low": 3581.6,
+            "close": 3618.6
+          },
+          {
+            "open": 3641.6,
+            "high": 3677.6,
+            "low": 3621.4,
+            "close": 3646.7
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      },
+      {
+        "symbol": "CL=F",
+        "label": "Crude Oil",
+        "group": "Macro",
+        "url": "https://finance.yahoo.com/quote/CL=F/",
+        "price": 80.93000030517578,
+        "currency": "USD",
+        "change": -3.2863288599078873,
+        "closes": [
+          83.68,
+          83.08,
+          82.4,
+          86.41,
+          86.99,
+          84.36,
+          83.15,
+          81.59,
+          82.29,
+          82.01,
+          81.91,
+          77.2,
+          77.52,
+          76.08,
+          78.34,
+          81.51,
+          81.25,
+          81.94,
+          84.34,
+          81.29,
+          80.93
+        ],
+        "candles": [
+          {
+            "open": 82.27,
+            "high": 83.34,
+            "low": 81.56,
+            "close": 82.01
+          },
+          {
+            "open": 82.36,
+            "high": 83.11,
+            "low": 81.21,
+            "close": 81.91
+          },
+          {
+            "open": 81.37,
+            "high": 81.39,
+            "low": 75.68,
+            "close": 77.2
+          },
+          {
+            "open": 76.81,
+            "high": 78.47,
+            "low": 76.78,
+            "close": 77.52
+          },
+          {
+            "open": 77.4,
+            "high": 78.05,
+            "low": 75.57,
+            "close": 76.08
+          },
+          {
+            "open": 76.1,
+            "high": 78.92,
+            "low": 75.81,
+            "close": 78.34
+          },
+          {
+            "open": 78.69,
+            "high": 82.05,
+            "low": 78.59,
+            "close": 81.51
+          },
+          {
+            "open": 81.15,
+            "high": 82.15,
+            "low": 80.36,
+            "close": 81.25
+          },
+          {
+            "open": 81.58,
+            "high": 82.73,
+            "low": 81.01,
+            "close": 81.94
+          },
+          {
+            "open": 81.79,
+            "high": 85.08,
+            "low": 81.18,
+            "close": 84.34
+          },
+          {
+            "open": 84.38,
+            "high": 84.49,
+            "low": 80.63,
+            "close": 81.29
+          },
+          {
+            "open": 81.18,
+            "high": 81.43,
+            "low": 80.24,
+            "close": 80.93
+          }
+        ],
+        "source": "Yahoo Finance chart"
+      }
+    ],
+    "keywords": [
+      "AI",
+      "OpenAI"
+    ],
+    "privateWatch": [
+      {
+        "label": "DeepSeek",
+        "summary": "Private AI company: track model releases, compute cost narratives, and China AI ecosystem signals.",
+        "url": "https://www.deepseek.com/"
+      },
+      {
+        "label": "Unitree",
+        "summary": "Private robotics company: track humanoid demos, developer kits, and embodied-AI adoption.",
+        "url": "https://www.unitree.com/"
+      },
+      {
+        "label": "SpaceX",
+        "summary": "Private aerospace company: track launch cadence, Starship milestones, Starlink economics, and policy signals.",
+        "url": "https://www.spacex.com/"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Yahoo Chart",
+        "title": "Daily market series for mini charts",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=1mo&interval=1d"
+      },
+      {
+        "label": "FRED",
+        "title": "US macro data source for a future deeper panel",
+        "url": "https://fred.stlouisfed.org/"
+      },
+      {
+        "label": "World Bank",
+        "title": "Long-run country macro indicators",
+        "url": "https://data.worldbank.org/"
+      },
+      {
+        "label": "Stooq",
+        "title": "Historical market data reference",
+        "url": "https://stooq.com/db/h/"
+      }
+    ]
+  },
+  "archive": {
+    "items": [
+      {
+        "label": "On This Day",
+        "title": "2015: 2015 Garland–Rowlett tornado",
+        "summary": "A violent tornado moved through several suburbs of Dallas, United States, killing ten and injuring almost 500 others.",
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/2015_Garland_tornado_over_highway.jpg/330px-2015_Garland_tornado_over_highway.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "url": "https://en.wikipedia.org/wiki/2015_Garland%E2%80%93Rowlett_tornado",
+        "meta": "Wikipedia selected events"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Met Timeline",
+        "title": "Curator-written art history essays",
+        "summary": "Reliable long-form context for art, objects, places, and eras.",
+        "url": "https://www.metmuseum.org/toah/"
+      },
+      {
+        "label": "ArtIC API",
+        "title": "Public-domain artworks with IIIF images",
+        "summary": "Good for daily visual cards because metadata and images are structured.",
+        "url": "https://api.artic.edu/docs/"
+      },
+      {
+        "label": "Wikimedia",
+        "title": "On-this-day historical events",
+        "summary": "Daily historical hooks that can connect the page to memory and time.",
+        "url": "https://api.wikimedia.org/wiki/Feed_API/Reference/On_this_day"
+      },
+      {
+        "label": "NASA APOD",
+        "title": "Astronomy image and explanation",
+        "summary": "A daily image source that keeps the archive feeling open and planetary.",
+        "url": "https://api.nasa.gov/"
+      },
+      {
+        "label": "Public Domain Review",
+        "title": "Essays and collections from cultural archives",
+        "summary": "A human-curated reading source for strange, beautiful archival material.",
+        "url": "https://publicdomainreview.org/"
+      }
+    ]
+  },
+  "fallbackNotes": [
+    {
+      "title": "读一页纸，留一张图，记录一个问题。",
+      "summary": "A quiet fallback signal.",
+      "source": "Local",
+      "time": "2026-12-26",
+      "url": ""
+    },
+    {
+      "title": "世界每天给出许多信号，值得慢一点筛选。",
+      "summary": "A small note for attention.",
+      "source": "Local",
+      "time": "2026-12-26",
+      "url": ""
+    },
+    {
+      "title": "学术、风景、生活和历史，都可以在同一页相遇。",
+      "summary": "A useful page should breathe.",
+      "source": "Local",
+      "time": "2026-12-26",
+      "url": ""
+    }
+  ]
+}

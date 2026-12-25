@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#090B0E" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>张怡慧 · 21 岁 | ISSUE 21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23090B0E'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23D4A359' stroke-opacity='0.45'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Georgia,serif' font-size='14' font-weight='600' fill='%23D4A359'%3E21%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="./assets/fonts/shs-heavy-subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/noto-serif-vf-subset.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./assets/fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Minimal Leica Editorial Top Bar -->
+  <header class="masthead" id="masthead" aria-label="页眉与配乐控制">
+    <div class="masthead-inner">
+      <a class="masthead-meta" href="#act-hero" aria-label="返回封面顶部">
+        <span class="masthead-date">2026 · 12 · 25</span>
+        <span class="masthead-sep" aria-hidden="true">/</span>
+        <span class="masthead-lunar">农历冬月十七<span class="masthead-city-en"> · JINAN</span></span>
+      </a>
+
+      <button
+        type="button"
+        class="audio-pill"
+        id="audio-toggle"
+        aria-pressed="false"
+        aria-label="播放或暂停背景音乐 Warm Sunset"
+      >
+        <span class="audio-state-icon" aria-hidden="true">
+          <svg class="icon-play" viewBox="0 0 12 12" width="10" height="10" fill="currentColor">
+            <path d="M2.5 1.8L10.2 6L2.5 10.2V1.8Z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 12 12" width="10" height="10" fill="currentColor">
+            <rect x="2.2" y="2" width="2.4" height="8" rx="0.4" />
+            <rect x="7.4" y="2" width="2.4" height="8" rx="0.4" />
+          </svg>
+        </span>
+        <span class="audio-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="audio-track-full">LATE DECEMBER IN JINAN · Warm Sunset</span>
+        <span class="audio-track-compact">Warm Sunset</span>
+      </button>
+    </div>
+  </header>
+
+  <audio id="bgm-audio" src="./assets/audio/horizon-21.mp3" loop preload="metadata" playsinline></audio>
+
+  <main id="monograph-main">
+    <!-- ================================================================
+         ACT 1 · ISSUE 21 CINEMA COVER + LIVE 3D NASA WEBGL GLOBE
+    ================================================================ -->
+    <section class="act-hero" id="act-hero" aria-labelledby="hero-title">
+      <div class="editorial-shell hero-grid">
+        <!-- Editorial Billboard Column (Left on Desktop, Below Globe on Mobile) -->
+        <div class="hero-copy">
+          <div class="hero-kicker-row hero-reveal">
+            <span class="hero-issue-kicker">ISSUE 21 · PAUSE THE NEXT DEADLINE</span>
+          </div>
+
+          <div class="hero-coord-line hero-reveal" aria-hidden="true">
+            <span class="amber-tick"></span>
+            <span class="mono-meta">36°39′N 117°07′E · SHANDONG, CN</span>
+          </div>
+
+          <h1 class="hero-title hero-reveal" id="hero-title">张怡慧，21 岁。</h1>
+
+          <div class="hero-stanza" aria-label="开场致语">
+            <p class="stanza-line">凌晨 00:41 还在琢磨下一件事的人，</p>
+            <p class="stanza-line">今天可以先把日程表合上。</p>
+            <p class="stanza-line">济南并肩走了三年，21 岁这一页，先替你往更远处翻一翻。</p>
+          </div>
+
+          <div class="hero-actions hero-reveal">
+            <a class="btn-primary-atlas" href="#act-atlas" id="cta-to-atlas">
+              <span>先看看外面的世界</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a class="link-to-letter" href="#act-letter" id="cta-to-letter">
+              或直接去读这封信
+            </a>
+          </div>
+
+          <dl class="hero-footnotes hero-reveal" aria-label="旅程起点标注">
+            <div class="footnote-item">
+              <dt>ROUTE ORIGIN</dt>
+              <dd>乌兰察布 41°00′N → 济南 36°39′N</dd>
+            </div>
+            <div class="footnote-item">
+              <dt>MONOGRAPH INDEX</dt>
+              <dd>12 CITIES · 04 FOLDS</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- 3D NASA WebGL Globe Viewport (Right on Desktop, Top on Mobile) -->
+        <div class="hero-globe-wrap" id="hero-globe-stage">
+          <span class="vf-corner vf-tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+          <div class="globe-hud-top" aria-live="polite">
+            <span class="hud-dot" aria-hidden="true"></span>
+            <span class="hud-label" id="globe-hud-label">ORBITAL LOCK · 济南 JINAN</span>
+            <span class="hud-coord" id="globe-hud-coord">36.65°N · 117.12°E</span>
+          </div>
+
+          <div
+            class="globe-canvas-host"
+            id="globe-canvas-host"
+            role="img"
+            aria-label="可拖拽旋转的三维实景地球，展示从乌兰察布到济南及通往世界十二座城市的航线"
+          ></div>
+
+          <div class="globe-fallback" id="globe-fallback" hidden>
+            <p class="globe-fallback-kicker">ORBITAL VIEW · FALLBACK</p>
+            <p class="globe-fallback-copy">乌兰察布 41.00°N → 济南 36.65°N · 十二城航线已就绪，请向下翻阅实景画册。</p>
+          </div>
+
+          <!-- Instant City Preview Pill when clicking a city on the 3D Globe -->
+          <div class="globe-dispatch-toast" id="globe-dispatch-toast" hidden>
+            <div class="toast-info">
+              <span class="toast-kicker" id="toast-kicker">PLATE 01 · 1,619 KM</span>
+              <span class="toast-city" id="toast-city">香港 · 太平山顶的晚风与渡轮</span>
+            </div>
+            <a class="toast-jump" href="#act-atlas" id="toast-jump-btn">查看画幅 ↓</a>
+          </div>
+
+          <div class="globe-hud-bottom">
+            <span class="globe-hint">拖拽旋转地球 · 点击光点跳转城市</span>
+            <div class="globe-controls" role="group" aria-label="地球视图与缩放控制">
+              <button
+                type="button"
+                class="globe-ctrl-btn"
+                id="globe-surface-toggle"
+                aria-pressed="false"
+                title="切换夜航灯火与日间蓝色大理石地球纹理"
+              >
+                <span id="globe-surface-label">夜航灯火 / 蓝色大理石</span>
+              </button>
+              <button
+                type="button"
+                class="globe-ctrl-btn is-active"
+                id="globe-orbit-toggle"
+                aria-pressed="true"
+                title="开启或暂停地球缓慢巡航"
+              >
+                <span>自动巡航</span>
+              </button>
+              <button type="button" class="globe-ctrl-btn globe-zoom-btn" id="globe-zoom-in" aria-label="拉近地球视角" title="拉近 (+)">+</button>
+              <button type="button" class="globe-ctrl-btn globe-zoom-btn" id="globe-zoom-out" aria-label="拉远地球视角" title="拉远 (-)">−</button>
+              <button
+                type="button"
+                class="globe-ctrl-btn"
+                id="globe-wheel-toggle"
+                aria-pressed="false"
+                title="开启后可直接用鼠标滚轮缩放地球；随时支持 Ctrl+滚轮"
+              >
+                <span>滚轮缩放</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ACT 2 · FIELD DISPATCHES (12-CITY LEICA MONOGRAPH × 3D GLOBE)
+    ================================================================ -->
+    <section class="act-atlas" id="act-atlas" aria-labelledby="atlas-heading">
+      <div class="editorial-shell">
+        <header class="atlas-header">
+          <div class="atlas-header-text">
+            <p class="chapter-eyebrow">CHAPTER 01 · WORLD ATLAS / 12 CITIES</p>
+            <h2 class="atlas-heading" id="atlas-heading">外面的世界还很大，我先顺手替你翻了十二页</h2>
+            <p class="atlas-lead">从乌兰察布到济南，这只是地图的开头。下面这十二个角落，风不一样，楼不一样，天色也不一样。先存着，以后一个个去亲眼看。</p>
+          </div>
+
+          <div class="atlas-header-actions">
+            <button
+              type="button"
+              class="btn-contact-toggle"
+              id="contact-sheet-toggle"
+              aria-expanded="false"
+              aria-controls="atlas-contact-sheet"
+            >
+              <span class="contact-icon" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </span>
+              <span id="contact-toggle-label">十二城接触印相总览</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Widescreen Single-Plate Leica Monograph Viewer -->
+        <div class="atlas-feature" id="atlas-feature-stage">
+          <figure class="plate-frame" id="atlas-plate-frame">
+            <div class="plate-media">
+              <img
+                id="atlas-photo"
+                src="./assets/photos/hk.jpg"
+                alt="香港 · 太平山顶的晚风与渡轮"
+                width="960"
+                height="600"
+                decoding="async"
+              />
+              <div class="plate-vignette" aria-hidden="true"></div>
+              <span class="plate-badge-tl" id="plate-index-stamp">PLATE 01 / 12</span>
+              <span class="plate-badge-br" id="plate-coord-stamp">22°19′N · 114°10′E</span>
+            </div>
+          </figure>
+
+          <article class="plate-editorial" aria-live="polite">
+            <div class="plate-meta-row">
+              <span class="plate-dispatch-id" id="city-dispatch-id">DISPATCH 01 / 12</span>
+              <span class="plate-distance-pill" id="city-distance-pill">距济南 1,619 KM</span>
+            </div>
+
+            <p class="city-en-tag" id="city-en-tag">VICTORIA HARBOUR · 22°17'N / NEON &amp; TIDE</p>
+
+            <div class="city-name-lockup">
+              <h3 class="city-name-cn" id="city-name-cn">香港</h3>
+              <span class="city-name-en" id="city-name-en">Hong Kong</span>
+            </div>
+
+            <p class="city-poetic-title" id="city-poetic-title">太平山顶的晚风与渡轮</p>
+
+            <div class="editorial-rule" aria-hidden="true"></div>
+
+            <p class="city-commentary" id="city-commentary">山顶往下看，整片维港的灯像刚通上电的精密电路板，密集得让人提神。花几块钱坐一趟天星小轮，吹着咸湿的海风晃过对岸，会觉得这世界跑得很快，但你站得住。很适合你这种脑子转得快、又爱看大局势的人去走一遭。</p>
+
+            <dl class="exif-grid" aria-label="城市地理与航向参数">
+              <div class="exif-cell">
+                <dt>COORDINATES</dt>
+                <dd id="exif-coords">22.32°N, 114.17°E</dd>
+              </div>
+              <div class="exif-cell">
+                <dt>GREAT CIRCLE</dt>
+                <dd id="exif-distance">1,619 KM</dd>
+              </div>
+              <div class="exif-cell">
+                <dt>HEADING</dt>
+                <dd id="exif-bearing">191° S</dd>
+              </div>
+            </dl>
+
+            <div class="plate-nav-row">
+              <div class="plate-step-group">
+                <button type="button" class="btn-step" id="city-prev-btn" aria-label="上一座城市">
+                  <span aria-hidden="true">←</span>
+                  <span>上一座</span>
+                </button>
+                <button type="button" class="btn-step" id="city-next-btn" aria-label="下一座城市">
+                  <span>下一座</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+
+              <button type="button" class="btn-locate-globe" id="locate-on-globe-btn">
+                <span>在 3D 地球查看航线</span>
+                <span aria-hidden="true">↑</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- 35mm Filmstrip Index (12 Cities) -->
+        <div class="filmstrip-section" aria-label="十二城胶片索引条">
+          <div class="filmstrip-bar-head">
+            <span class="filmstrip-label">FILMSTRIP INDEX · 01 — 12</span>
+            <span class="filmstrip-kbd-hint">支持键盘 ← / → 翻页</span>
+          </div>
+          <div class="filmstrip-track" id="atlas-filmstrip" role="tablist" aria-label="选择城市画幅">
+            <!-- Populated cleanly by script.js -->
+          </div>
+        </div>
+
+        <!-- Expandable 12-City Contact Sheet Wall (Hidden by default) -->
+        <div class="contact-sheet" id="atlas-contact-sheet" hidden>
+          <div class="contact-sheet-head">
+            <span class="contact-sheet-kicker">CONTACT SHEET · TWELVE HORIZONS (01–12)</span>
+            <span class="contact-sheet-note">点击任意画幅即可放大细看并在地球定位</span>
+          </div>
+          <div class="contact-sheet-grid" id="contact-sheet-grid">
+            <!-- Populated cleanly by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seamless Darkroom -> Heavy Cotton Rag Paper Transition Veil -->
+    <div class="dark-to-paper-veil" aria-hidden="true">
+      <div class="veil-rule"></div>
+    </div>
+
+    <!-- ================================================================
+         ACT 3 · A LETTER AT TWENTY-ONE (COTTON RAG PAPER · 4 FOLDS)
+    ================================================================ -->
+    <section class="act-letter" id="act-letter" aria-labelledby="letter-heading">
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <div class="letter-container">
+        <header class="letter-folio-header">
+          <p class="letter-eyebrow">CHAPTER 02 · A LETTER AT TWENTY-ONE</p>
+          <p class="letter-dateline">JINAN · 2026.12.25 · 农历冬月十七</p>
+          <h2 class="letter-heading" id="letter-heading">写给二十一岁的老张</h2>
+          <p class="letter-preface">这封信折了四折。不急，慢慢拆开读。</p>
+
+          <ol class="fold-progress" id="fold-progress" aria-label="长信阅读折数进度">
+            <li data-step="1"><span>01</span></li>
+            <li data-step="2"><span>02</span></li>
+            <li data-step="3"><span>03</span></li>
+            <li data-step="4"><span>04</span></li>
+          </ol>
+        </header>
+
+        <div class="letter-body-flow">
+          <!-- Trigger for Fold 1 -->
+          <div class="fold-trigger-wrap" id="fold-trigger-1-wrap">
+            <button type="button" class="btn-unfold" id="btn-unfold-1" data-fold="1">
+              <span class="unfold-index">01</span>
+              <span class="unfold-label">展开第一折 · 先把发条松一格</span>
+              <span class="unfold-arrow" aria-hidden="true">↓</span>
+            </button>
+          </div>
+
+          <!-- FOLD 1 -->
+          <article class="letter-fold" id="letter-fold-1" hidden>
+            <div class="fold-crease">
+              <span class="fold-crease-tag">FOLD 01 / 04 · 济南的冬天与 00:41</span>
+            </div>
+            <div class="fold-prose">
+              <p class="letter-salutation">怡慧：</p>
+              <p class="letter-greeting">生日快乐。</p>
+              <p>写这封信的时候，济南正是冬月里最冷的那几天。风硬，天黑得早，街上的树早就秃干净了。但奇怪的是，每到年底这阵子，我倒觉得时间忽然安静了一点——至少够坐下来，认真给你写几句平时见面懒得开口的话。</p>
+              <p>前阵子看见你凌晨零点四十一分让 AI 写那封 2026 的信，我其实在屏幕这边笑了半天，又觉得它歪打正着，说中了你最真实的一面。你平时就是这样：一件事刚收尾，脑子里已经自动排好了下一个截止日期；别人还在原地缓气的时候，你已经闷头把下一阶段的规划理顺了。这当然是你的本事，也是你走得稳的底气。但今天是农历冬月十七，是你二十一岁的第一天。哪怕就这一天，允许自己把发条松一格，不去想下一项任务、不复盘、不赶进度。就坦坦荡荡地收下祝福，吃顿好的，吹吹风，当一天单纯过生日的二十一岁男生。</p>
+            </div>
+            <div class="fold-trigger-wrap" id="fold-trigger-2-wrap">
+              <button type="button" class="btn-unfold" id="btn-unfold-2" data-fold="2">
+                <span class="unfold-index">02</span>
+                <span class="unfold-label">继续往下读 · 济南这三年</span>
+                <span class="unfold-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- FOLD 2 -->
+          <article class="letter-fold" id="letter-fold-2" hidden>
+            <div class="fold-crease">
+              <span class="fold-crease-tag">FOLD 02 / 04 · 并肩走过的济南三年</span>
+            </div>
+            <div class="fold-prose">
+              <p>算算日子，我们在济南、在山大并肩待了整整三年。大一刚认识那会儿，好像还是上个月的事，一转眼都已经到大三的冬天了。</p>
+              <p>男生之间其实不太常把夸人的话挂在嘴边，平时最多互相调侃两句。但趁你生日，有些话我还是想直白讲清楚：这三年一路看下来，我是打心底里佩服你的。你身上有种同龄人里少见的“稳”——不是故作老成，是真的拎得清。外在条件摆在那儿，个子高、有气质，往人群里一站自带体面，但你从来没靠这些偷过懒。成绩一直拔尖，交给你的事从来不用人二次操心；更难得的是，你不光对学业和手头的事认真，对感情、对身边的朋友也一样实诚、有分寸。现在大家嘴上都爱说松弛和随性，可真正让人放心把后背交出去的，永远是你这种肯下笨功夫、肯认真对待人和事的兄弟。有你这样的人在旁边一起往前走，这三年确实没白过。</p>
+            </div>
+            <div class="fold-trigger-wrap" id="fold-trigger-3-wrap">
+              <button type="button" class="btn-unfold" id="btn-unfold-3" data-fold="3">
+                <span class="unfold-index">03</span>
+                <span class="unfold-label">翻开第三折 · 前面还有更大的地图</span>
+                <span class="unfold-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- FOLD 3 -->
+          <article class="letter-fold" id="letter-fold-3" hidden>
+            <div class="fold-crease">
+              <span class="fold-crease-tag">FOLD 03 / 04 · 从乌兰察布的风，去更大的地方</span>
+            </div>
+            <div class="fold-prose">
+              <p>你是从乌兰察布来的，骨子里本来就带着北方草原边上的那股开阔劲儿。只是这几年我们被困在校园的作息表、绩点、比赛和一轮又一轮的期末周里，抬头看久了眼前这几栋教学楼，偶尔难免忘了外面的地图有多宽。</p>
+              <p>前面那十二座城市，是我做这页时顺手替你翻出来的。香港的渡轮、东京深秋的银杏、苏黎世雪山下的湖、冰岛直插云底的公路、南半球十二月艳阳里的悉尼……我把它们摆在你面前，不是想给你列什么打卡清单，只是想提醒你一句：你已经把自己打磨得足够好了，往后的路，视野大可以放得更开一点。济南是很好的起点，但它绝对不是你的边界。二十一岁，人生的盘子才刚刚支起来，凭你的脑子、定力和这份踏实，以后有的是更大的舞台、更远的风，等着你亲自走过去踩实。</p>
+            </div>
+            <div class="fold-trigger-wrap" id="fold-trigger-4-wrap">
+              <button type="button" class="btn-unfold" id="btn-unfold-4" data-fold="4">
+                <span class="unfold-index">04</span>
+                <span class="unfold-label">读完最后一折 · 21 岁快乐</span>
+                <span class="unfold-arrow" aria-hidden="true">↓</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- FOLD 4 -->
+          <article class="letter-fold" id="letter-fold-4" hidden>
+            <div class="fold-crease">
+              <span class="fold-crease-tag">FOLD 04 / 04 · 干脆的祝愿与落款</span>
+            </div>
+            <div class="fold-prose">
+              <p>不写那些虚头巴脑的大道理了。二十一岁，祝你依然保持那份少见的清醒和体面，也祝你在认真赶路的间隙，多给自己留点什么都不干、只管看风景的空白。祝你学业顺遂、前程开阔，祝你遇到的事都配得上你的用心，遇到的人都接得住你的真诚。</p>
+              <p>济南的冬天很冷，但我们这三年挺热乎。</p>
+              <p class="letter-closing-line">往前走吧，老张。二十一岁，生日快乐。</p>
+            </div>
+
+            <div class="letter-signature">
+              <p class="sig-from">—— 在济南并肩走了三年的兄弟</p>
+              <p class="sig-date">2026 年 12 月 25 日 · 冬月十七</p>
+            </div>
+
+            <div class="letter-epilogue" id="letter-epilogue">
+              <div class="epilogue-rule" aria-hidden="true"></div>
+              <p class="epilogue-motto">TWENTY-ONE · THE MAP IS STILL UNFOLDING</p>
+              <div class="epilogue-actions">
+                <button type="button" class="btn-back-top" id="btn-back-top">
+                  <span>回到顶部 · 再看一次地球</span>
+                  <span aria-hidden="true">↑</span>
+                </button>
+                <button type="button" class="btn-refold" id="btn-refold">
+                  重新折起这封信
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <footer class="colophon-footer" id="site-colophon">
+          <p class="colophon-credits">
+            Music: &ldquo;Warm Sunset&rdquo; by MusicLFiles (CC BY 4.0) · Photography: Wikimedia Commons Open License
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="./vendor/globe.gl.min.js" defer></script>
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script src="./script.js" defer></script>
+</body>
+</html>
