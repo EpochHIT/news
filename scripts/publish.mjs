@@ -213,7 +213,7 @@ function copyBranchTo(branch, destination) {
   git(["checkout", "--force", `origin/${branch}`]);
   mkdirSync(destination, { recursive: true });
   for (const item of readdirSync(source, { withFileTypes: true })) {
-    if (item.name === ".git" || item.name.toLowerCase() === "readme.md") continue;
+    if (item.name === ".git" || item.name.toLowerCase() === "readme.md" || item.name.startsWith("_")) continue;
     cpSync(join(source, item.name), join(destination, item.name), { recursive: true });
   }
 }
