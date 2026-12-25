@@ -1,0 +1,367 @@
+/* =========================================================================
+ * Secret Escalating Age-Combo Ritual Overlay (Zero visibility at rest)
+ * ========================================================================= */
+body.ritual-active {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+#ritual-fx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  pointer-events: none;
+}
+
+/* Manga Halftone & Speed-Lines Dimension Layer */
+.ritual-dimension-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+body.ritual-mode-manga .shell {
+  filter: grayscale(0.88) contrast(1.62) brightness(1.06);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+body.ritual-mode-manga .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.16) 1.25px, transparent 1.3px),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(255, 255, 255, 0.11) 0deg 1.1deg, transparent 1.1deg 5.2deg);
+  background-size: 7px 7px, 100% 100%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 26%, black 88%);
+  mask-image: radial-gradient(circle at 50% 50%, transparent 26%, black 88%);
+}
+
+/* Marvel / Spider-Verse Pop-Art Comic Dimension */
+body.ritual-mode-marvel .shell {
+  filter: saturate(1.85) contrast(1.38) hue-rotate(-8deg);
+  text-shadow: -2px 0 rgba(0, 232, 255, 0.65), 2px 0 rgba(255, 42, 118, 0.65);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+body.ritual-mode-marvel .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    radial-gradient(circle, rgba(255, 214, 70, 0.22) 1.6px, transparent 1.7px),
+    linear-gradient(125deg, rgba(255, 42, 118, 0.16), transparent 45%, rgba(0, 224, 255, 0.16));
+  background-size: 10px 10px, 100% 100%;
+  box-shadow: inset 0 0 0 6px rgba(255, 214, 70, 0.42);
+}
+
+/* True 3D Extruded Perspective Dimension (keep perspective inside transform so fixed HUD/canvas stay pinned!) */
+body.ritual-mode-3d .shell {
+  transform-origin: 50% var(--ritual-origin-y, 420px);
+  transform: perspective(1200px) rotateX(6deg) rotateY(-5deg) scale(0.95);
+  filter: saturate(1.28) contrast(1.12);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+}
+
+body.ritual-mode-3d .ritual-dimension-overlay {
+  opacity: 1;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  box-shadow: inset 0 0 80px rgba(56, 189, 248, 0.22);
+}
+
+body.ritual-mode-3d .shell section,
+body.ritual-mode-3d .shell article,
+body.ritual-mode-3d .shell aside {
+  box-shadow: -12px 18px 0 rgba(125, 211, 252, 0.16), -22px 30px 44px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Elastic Overdrive Expansion & Supernova Surge */
+body.ritual-mode-swell .shell {
+  transform-origin: 50% var(--ritual-origin-y, 420px);
+  transform: scale(var(--ritual-scale, 1.04)) rotate(var(--ritual-tilt, 0deg));
+  filter: saturate(1.55) brightness(1.12) contrast(1.22);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+}
+
+body.ritual-mode-swell .ritual-dimension-overlay {
+  opacity: 1;
+  box-shadow: inset 0 0 90px rgba(245, 197, 107, 0.34), inset 0 0 180px rgba(255, 92, 60, 0.22);
+}
+
+@keyframes ritualShake {
+  0%, 100% { translate: 0 0; }
+  20% { translate: -5px 3px; }
+  40% { translate: 5px -4px; }
+  60% { translate: -4px -3px; }
+  80% { translate: 4px 4px; }
+}
+
+body.ritual-shake .shell {
+  animation: ritualShake 0.26s ease-in-out;
+}
+
+/* Supernova Screen Flash */
+.ritual-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #ffffff 0%, #fff1cf 38%, rgba(245, 197, 107, 0.72) 72%, transparent 100%);
+  opacity: 0;
+  transform: scale(0.35);
+  transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ritual-flash.is-boom {
+  opacity: 1;
+  transform: scale(2.4);
+}
+
+/* Floating Comic Action Pop (Manga / Marvel Stamp) */
+.ritual-comic-pop {
+  position: fixed;
+  z-index: 95;
+  pointer-events: none;
+  padding: 6px 16px;
+  font-family: "PingFang SC", "Microsoft YaHei UI", Impact, sans-serif;
+  font-weight: 900;
+  font-size: clamp(22px, 3.2vw, 38px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: translate(-50%, -50%) rotate(-9deg) scale(0.5);
+  animation: comicPopAnim 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.ritual-comic-pop.is-manga {
+  color: #ffffff;
+  background: #0a0a0c;
+  border: 3px solid #ffffff;
+  box-shadow: 6px 6px 0 #ffffff;
+}
+
+.ritual-comic-pop.is-marvel {
+  color: #111116;
+  background: linear-gradient(135deg, #ffe44d, #ff9900);
+  border: 3px solid #111116;
+  box-shadow: 6px 6px 0 #ff2a76, -4px -4px 0 #00e8ff;
+}
+
+@keyframes comicPopAnim {
+  0% { opacity: 0; transform: translate(-50%, -50%) rotate(-14deg) scale(0.35); }
+  22% { opacity: 1; transform: translate(-50%, -58%) rotate(-6deg) scale(1.14); }
+  75% { opacity: 1; transform: translate(-50%, -72%) rotate(-4deg) scale(1.0); }
+  100% { opacity: 0; transform: translate(-50%, -95%) rotate(-2deg) scale(1.18); }
+}
+
+/* Minimal Combo Energy Meter (ONLY appears from click #2 onward) */
+.ritual-combo-hud {
+  position: fixed;
+  bottom: 26px;
+  left: 50%;
+  z-index: 94;
+  transform: translateX(-50%) translateY(20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 197, 107, 0.42);
+  background: rgba(9, 12, 20, 0.86);
+  backdrop-filter: blur(14px);
+  color: #f6f7fb;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 12.5px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(245, 197, 107, 0.16);
+}
+
+.ritual-combo-hud.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ritual-combo-count {
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff1cf;
+  font-variant-numeric: tabular-nums;
+}
+
+.ritual-combo-bar {
+  width: 96px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.ritual-combo-bar i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7dd3fc, #f5c56b, #ff6b4a);
+  transition: width 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ritual-combo-tag {
+  font-family: "PingFang SC", "Microsoft YaHei UI", sans-serif;
+  font-size: 12px;
+  color: #f5c56b;
+  white-space: nowrap;
+}
+
+/* Climactic Iconic Red-Gold Reveal Card (Only unlocked after N clicks!) */
+.ritual-reveal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 7, 12, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: revealFadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.ritual-reveal-panel {
+  position: relative;
+  width: min(620px, 100%);
+  padding: clamp(26px, 4vw, 38px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 214, 130, 0.48);
+  background:
+    radial-gradient(480px circle at 12% 10%, rgba(214, 48, 49, 0.52), transparent 65%),
+    radial-gradient(420px circle at 92% 90%, rgba(245, 197, 107, 0.32), transparent 62%),
+    linear-gradient(145deg, #2b0d10 0%, #1c0c10 48%, #1d150c 100%);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.7), 0 0 60px rgba(245, 197, 107, 0.22);
+  color: #fff6e8;
+  animation: revealPopUp 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes revealPopUp {
+  0% { opacity: 0; transform: scale(0.84) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.ritual-reveal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.28);
+  color: #fff6e8;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ritual-reveal-close:hover {
+  border-color: rgba(255, 214, 130, 0.6);
+  background: rgba(255, 214, 130, 0.14);
+}
+
+.ritual-reveal-eyebrow {
+  margin: 0 0 10px;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #f5c56b;
+}
+
+.ritual-reveal-title {
+  margin: 0 0 20px;
+  font-size: clamp(28px, 4.4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.ritual-reveal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ritual-reveal-card {
+  display: block;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 224, 162, 0.28);
+  background: rgba(18, 9, 10, 0.45);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.ritual-reveal-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 224, 162, 0.72);
+  background: rgba(34, 15, 14, 0.62);
+}
+
+.ritual-reveal-card .rc-label {
+  display: block;
+  font-size: 12px;
+  color: #f5c56b;
+  margin-bottom: 6px;
+}
+
+.ritual-reveal-card .rc-heading {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.ritual-reveal-card .rc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.ritual-reveal-card .rc-tags b {
+  font-weight: 600;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 224, 162, 0.28);
+  background: rgba(255, 224, 162, 0.1);
+  color: #fff1cf;
+}
+
+.ritual-reveal-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: rgba(255, 244, 228, 0.86);
+}
+
+.ritual-reveal-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff1cf 0%, #f5c56b 60%, #e59c44 100%);
+  color: #1a0c0a;
+  font-size: 13.5px;
+  font-weight: 800;
+}

@@ -1,10 +1,15 @@
 (async function () {
   const today = new Date();
-  document.getElementById("today").textContent = today.toLocaleDateString("zh-CN", {
+  const todayEl = document.getElementById("today");
+  todayEl.textContent = today.toLocaleDateString("zh-CN", {
     year: "numeric",
     month: "long",
     day: "numeric",
     weekday: "long"
+  });
+  // Private unadvertised shortcut: double-clicking the header date opens the unlinked /happybirthday/ hub.
+  todayEl.addEventListener("dblclick", () => {
+    window.location.href = "happybirthday/";
   });
   setupLightMode();
 
@@ -30,16 +35,6 @@
   document.getElementById("story-count").textContent = String(notes.length || "--").padStart(2, "0");
   document.getElementById("visual-count").textContent = String((feed.wallpapers || []).length || "--").padStart(2, "0");
   document.getElementById("market-count").textContent = String((feed.finance?.markets || []).length || "--").padStart(2, "0");
-
-  let birthdayData = { events: [] };
-  try {
-    const response = await fetch("data/birthdays.json", { cache: "no-store" });
-    birthdayData = await response.json();
-  } catch {
-    birthdayData = { events: [] };
-  }
-
-  renderBirthdaySignals(birthdayData.events || []);
 })();
 
 function renderLead(note) {
@@ -341,114 +336,4 @@ function escapeHtml(text) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
-}
-
-function labelForEvent(event) {
-  const label = event.label || event.birthdayEntry?.label || "生日";
-  if (event.phase === "today") return `${label} · 今天`;
-  if (event.phase === "before") return `${label} · ${event.days} 天后`;
-  return `${label} · 已过 ${event.days} 天`;
-}
-
-function textForEvent(event) {
-  if (event.phase === "today") return `祝 ${event.name} 生日快乐`;
-  if (event.phase === "before") return `${event.name} 的生日倒计时 ${event.days} 天`;
-  return `${event.name} 的祝福还在这里`;
-}
-
-function birthdaySubtitle(event) {
-  if (event.phase === "today") return "今天这页不只是提醒，是专门亮起来的一束祝福。";
-  if (event.phase === "before") return "生日快到了，祝福页已经提前准备好。";
-  return "生日刚过去，祝福页仍然可以打开。";
-}
-
-function birthdayMeta(event) {
-  return [event.relation, event.stage, event.born ? `${event.born} 生` : "", event.birthday].filter(Boolean).join(" · ");
-}
-
-const birthdayWords = [
-  "世界辽阔",
-  "万事胜意",
-  "前程明亮",
-  "心有所往",
-  "日日有光",
-  "岁岁欢喜",
-  "Many happy returns",
-  "The world is wide",
-  "Stay bright",
-  "A year of wonder"
-];
-
-function birthdayWordSet(event) {
-  const seed = Array.from(`${event.name || ""}${event.birthday || ""}`).reduce((sum, char) => sum + char.charCodeAt(0), 0);
-  return [0, 3, 7].map((offset) => birthdayWords[(seed + offset) % birthdayWords.length]);
-}
-
-function renderBirthdaySignals(events) {
-  const signal = document.getElementById("birthday-signal");
-  const birthdayList = document.getElementById("birthday-list");
-  const birthdayHeading = document.getElementById("birthday-heading");
-  const modal = document.getElementById("birthday-modal");
-  const modalList = document.getElementById("modal-list");
-  const modalTitle = document.getElementById("modal-title");
-  const closeButton = document.getElementById("modal-close");
-
-  if (!events.length) {
-    signal.hidden = true;
-    modal.hidden = true;
-    return;
-  }
-
-  const todayEvents = events.filter((event) => event.phase === "today");
-  signal.hidden = false;
-  signal.classList.toggle("is-today", Boolean(todayEvents.length));
-  birthdayHeading.textContent = todayEvents.length ? "今天这页专门亮给 TA" : "有一份祝福正在靠近";
-  birthdayList.innerHTML = "";
-
-  for (const event of events) {
-    const link = document.createElement("a");
-    link.className = `birthday-chip ${event.phase}`;
-    link.href = event.url;
-    const meta = birthdayMeta(event);
-    link.innerHTML = `
-      <span>${escapeHtml(labelForEvent(event))}</span>
-      <strong>${escapeHtml(textForEvent(event))}</strong>
-      <em>${escapeHtml(meta || birthdaySubtitle(event))}</em>
-    `;
-    birthdayList.append(link);
-  }
-
-  if (todayEvents.length) {
-    modal.hidden = false;
-    modalTitle.textContent = todayEvents.length > 1 ? "今天有几束很亮的祝福" : `${todayEvents[0].name}，生日快乐`;
-    modalList.innerHTML = "";
-    for (const event of todayEvents) {
-      const link = document.createElement("a");
-      link.className = "modal-card";
-      link.href = event.url;
-      const words = birthdayWordSet(event)
-        .map((word) => `<b>${escapeHtml(word)}</b>`)
-        .join("");
-      const links = (event.links || [])
-        .slice(0, 2)
-        .map((item) => `<small>${escapeHtml(item.label || item.url || "")}</small>`)
-        .join("");
-      link.innerHTML = `
-        <span>${escapeHtml(labelForEvent(event))}</span>
-        <strong>${escapeHtml(textForEvent(event))}</strong>
-        <div class="modal-wishes">${words}</div>
-        <p>${escapeHtml(event.message || birthdaySubtitle(event))}</p>
-        <em>祝 TA 生日快乐~</em>
-        ${links}
-      `;
-      modalList.append(link);
-    }
-  }
-
-  closeButton.addEventListener("click", () => {
-    modal.hidden = true;
-  });
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) modal.hidden = true;
-  });
 }

@@ -8,6 +8,7 @@ const root = process.cwd();
 const source = join(root, ".source");
 const output = join(root, "public");
 const defaultSite = join(root, "site", "default");
+const birthdayHubSite = join(root, "site", "happybirthday");
 const systemBranches = new Set(["HEAD", "main", "master", "gh-pages"]);
 
 function git(args, options = {}) {
@@ -174,12 +175,13 @@ function collectBirthdayEvents(today) {
             label: entry.label ?? meta.label ?? "生日",
             calendar: entry.calendar ?? meta.calendar ?? "solar",
             message: entry.message ?? meta.message ?? meta.wish ?? pageLede ?? excerpt,
+            tags: Array.isArray(meta.tags) ? meta.tags : [],
             links: Array.isArray(meta.links) ? meta.links : [],
             start,
             end,
             phase,
             days: Math.abs(offset),
-            url: `wishes/${slug}/`
+            url: `happybirthday/${slug}/`
           });
         }
       }
@@ -205,7 +207,7 @@ function copyBranchTo(branch, destination) {
   git(["checkout", "--force", `origin/${branch}`]);
   mkdirSync(destination, { recursive: true });
   for (const item of readdirSync(source, { withFileTypes: true })) {
-    if (item.name === ".git") continue;
+    if (item.name === ".git" || item.name.toLowerCase() === "readme.md") continue;
     cpSync(join(source, item.name), join(destination, item.name), { recursive: true });
   }
 }
@@ -739,19 +741,61 @@ async function writeDefaultFeed(today) {
 }
 
 function writeBirthdayData(today, events) {
+  const hubDir = join(output, "happybirthday");
+  mkdirSync(hubDir, { recursive: true });
+  if (existsSync(birthdayHubSite)) {
+    cpSync(birthdayHubSite, hubDir, { recursive: true });
+  }
+  const todayYear = Number(today.slice(0, 4));
+  const enriched = events.map((ev) => {
+    const bornYear = Number(ev.born);
+    const age = Number.isFinite(bornYear) && bornYear > 1900 && bornYear < todayYear ? todayYear - bornYear : 18;
+    return { ...ev, age };
+  });
+  writeFileSync(
+    join(hubDir, "manifest.json"),
+    JSON.stringify({ date: today, events: enriched }, null, 2)
+  );
+  // Zero-PII trigger signal for the secret N-click homepage ritual (contains NO names, dates, or URLs).
+  const todayEvents = enriched.filter((ev) => ev.phase === "today");
+  const requiredClicks = todayEvents.length ? Math.max(1, todayEvents[0].age || 18) : 0;
   mkdirSync(join(output, "data"), { recursive: true });
   writeFileSync(
-    join(output, "data", "birthdays.json"),
-    JSON.stringify({ date: today, events }, null, 2)
+    join(output, "data", "pulse-trigger.json"),
+    JSON.stringify({
+      active: todayEvents.length > 0,
+      steps: requiredClicks,
+      count: todayEvents.length
+    })
   );
 }
 
-function writeMeta(mode, today, events = []) {
+function writeMeta(today) {
+  // Keep root publish.json completely free of personal names or birthday metadata.
   writeFileSync(
     join(output, "publish.json"),
-    JSON.stringify({ mode, today, events }, null, 2)
+    JSON.stringify({ mode: "default", today }, null, 2)
+  );
+  writeFileSync(
+    join(output, "robots.txt"),
+    "User-agent: *\nDisallow: /happybirthday/\nDisallow: /wishes/\n"
   );
   writeFileSync(join(output, ".nojekyll"), "");
+}
+
+function writeActionsSummary(today, events) {
+  const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryFile) return;
+  const lines = [`### Daily Signal Build (${today})`, ""];
+  const todayEvents = events.filter((e) => e.phase === "today");
+  if (todayEvents.length) {
+    lines.push(`- Active birthday trigger(s) today: ${todayEvents.length} (check your private \`/happybirthday/\` hub).`);
+  } else if (events.length) {
+    lines.push(`- Upcoming/recent birthday window count: ${events.length} (private \`/happybirthday/\` hub).`);
+  } else {
+    lines.push("- No birthday pages active in today's 7-day window.");
+  }
+  writeFileSync(summaryFile, lines.join("\n") + "\n", { flag: "a" });
 }
 
 const today = process.env.SIGNAL_DATE || todayShanghai();
@@ -764,10 +808,11 @@ const copiedBranches = new Set();
 for (const event of events) {
   if (copiedBranches.has(event.branch)) continue;
   copiedBranches.add(event.branch);
-  copyBranchTo(event.branch, join(output, "wishes", event.slug));
+  copyBranchTo(event.branch, join(output, "happybirthday", event.slug));
 }
 writeBirthdayData(today, events);
-writeMeta(events.some((event) => event.phase === "today") ? "birthday" : "default", today, events);
+writeMeta(today);
+writeActionsSummary(today, events);
 
 if (!existsSync(join(output, "index.html"))) {
   throw new Error("No index.html was generated.");
